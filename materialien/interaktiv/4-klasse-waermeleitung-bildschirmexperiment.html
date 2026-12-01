@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Std 05 Wärmeleitung – Bildschirmexperiment (interaktiv)</title>
+<style>
+:root{--blue:#2F6F8F;--teal:#26756D;--lila:#4E4380;--coral:#E07A5F;--txt:#34374A;--grey:#5B6475}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--txt);background:#F3F5F8;margin:0;line-height:1.45;font-size:16px}
+main{max-width:900px;margin:0 auto;background:#fff;padding:28px 36px 40px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.toolbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #DDE3EA;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:8px}
+.toolbar button{font:inherit;font-size:14px;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer}
+.toolbar button.sec{background:#fff;color:var(--blue)}
+.toolbar .hint{font-size:12px;color:var(--grey)}
+.kicker{color:var(--coral);font-weight:bold;font-size:12px;letter-spacing:.12em;margin:0}
+h1{color:var(--blue);font-size:28px;margin:2px 0}
+.sub{color:var(--grey);font-style:italic;border-bottom:1px solid #F2B8A6;padding-bottom:8px;margin:0 0 12px}
+.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--grey);margin-bottom:16px}
+.meta label{display:flex;gap:6px;align-items:center}
+.meta input{border:0;border-bottom:1px solid #9AA6B2;font:inherit;padding:2px 4px;min-width:90px}
+.box{border:1px solid;border-radius:6px;padding:10px 16px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:16px}
+.box p{margin:4px 0}.box ul{margin:4px 0;padding-left:22px}
+.ziel{background:#E8F2FB;border-color:#9CC3DA}.ziel h3{color:var(--blue)}
+.merke{background:#FFF8E1;border-color:#E9C46A}.merke h3{color:#7A5A00}
+.tipp{background:#E3F5F3;border-color:#9FD3CC}.tipp h3{color:var(--teal)}
+.lila{background:#EEEAF7;border-color:#C9C0E6}.lila h3{color:var(--lila)}
+.kontext{background:#FDEFE9;border-color:#F2B8A6}.kontext h3{color:#A0452E}
+.task{margin-top:28px}
+.task h2{font-size:18px;border-left:5px solid;padding-left:10px;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{font-size:11px;font-weight:bold;padding:2px 7px;border-radius:4px}
+.b-basis{background:#D9F1E0;color:var(--teal)}.b-erw{background:#FFF1C9;color:#7A5A00}.b-dev{background:#E8E8EE;color:var(--grey)}
+.step{margin:10px 0 6px 0}
+.tw{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #C9D3DD;padding:6px 8px;vertical-align:middle;text-align:left}
+thead th{background:#E8F2FB;color:var(--blue)}
+th.rowh{background:#E8F2FB;color:var(--blue)}
+td.c{text-align:center}
+td.in{padding:0;min-width:70px}
+td.in textarea,td.in input[type=text]{width:100%;border:0;resize:vertical;font:inherit;padding:6px 8px;min-height:34px;background:#FCFDFE}
+td.in select{width:100%;border:0;font:inherit;padding:6px 8px;min-height:34px;background:#FCFDFE}
+textarea:focus,input:focus,select:focus{outline:2px solid #9CC3DA;background:#F4FAFF}
+textarea.lines{width:100%;font:inherit;border:1px solid #C9D3DD;border-radius:6px;padding:8px;background:repeating-linear-gradient(#fff,#fff 27px,#E3E8EE 28px);line-height:28px;resize:vertical;margin:4px 0 10px}
+input.blank{border:0;border-bottom:1px solid #6B7787;font:inherit;padding:0 3px;background:#FAFCFF}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--blue);vertical-align:middle}
+.wordbox{background:#E3F5F3;border:1px solid #9FD3CC;border-radius:6px;text-align:center;padding:8px;margin:8px 20px}
+.ichkann{margin-top:30px}
+.ichkann thead th:nth-child(1){background:#EEEAF7;color:var(--lila)}
+.ichkann thead th:nth-child(2){background:#D9F1E0;color:var(--teal);text-align:center}
+.ichkann thead th:nth-child(3){background:#FFF1C9;color:#7A5A00;text-align:center}
+.ichkann thead th:nth-child(4){background:#FBE3DC;color:#A0452E;text-align:center}
+.codes{font-size:12px;color:var(--grey);margin-top:14px}
+footer{font-size:12px;color:var(--grey);text-align:center;margin-top:24px}
+
+/* Labore */
+.lab{border:2px solid #9CC3DA;border-radius:10px;background:linear-gradient(#F4FAFF,#fff);padding:14px 18px;margin:14px 0}
+.lab h3{margin:0 0 4px;color:var(--blue);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.labnote{margin:4px 0 10px;font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.ctrl button{font:inherit;font-size:14px;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:6px;padding:7px 14px;cursor:pointer}
+.ctrl button.sec{background:#fff;color:var(--blue)}
+.ctrl button:disabled{opacity:.45;cursor:not-allowed}
+.ctrl label{font-size:13px;color:var(--grey);display:flex;gap:6px;align-items:center}
+.ctrl select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid #9CC3DA;border-radius:4px;background:#fff}
+.ctrl input[type=range]{accent-color:var(--blue);height:24px}
+.ctrl .tsl{flex:1 1 200px;min-width:160px}
+.ctrl output{font-weight:bold;color:var(--coral);min-width:120px}
+.gate{background:#FFF1C9;border:1px solid #E9C46A;border-radius:6px;padding:6px 10px;font-size:13px;margin:6px 0;display:none}
+.gate.on{display:block}
+svg.scene,svg.chart,svg.mini{width:100%;height:auto;background:#fff;border:1px solid #DDE3EA;border-radius:6px;margin-top:6px;touch-action:pan-y}
+svg text{font-family:Arial,sans-serif}
+.probe{font-size:13px;color:var(--grey);min-height:20px;margin:4px 0}
+.probe b{color:var(--txt)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid #C9D3DD;border-radius:16px;padding:3px 12px;font-size:13px;background:#fff}
+.chip.done{background:#E3F5F3;border-color:#9FD3CC}
+.chip.never{background:#EEEAF7;border-color:#C9C0E6}
+table.setup td,table.setup th{padding:4px 8px}
+table.setup select{font:inherit;padding:4px;border:1px solid #9CC3DA;border-radius:4px;background:#fff}
+canvas.lupe{width:100%;height:auto;background:#fff;border:1px solid #DDE3EA;border-radius:6px;margin-top:6px;cursor:pointer;touch-action:pan-y}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.twocol{grid-template-columns:1fr}main{padding:20px 14px 30px}}
+.slider{display:block;font-weight:bold;margin-bottom:8px;font-size:14px}
+.slider output{color:var(--coral);font-size:16px}
+.slider input[type=range]{width:100%;accent-color:var(--blue);height:24px}
+.colcard{border:1px solid #C9D3DD;border-radius:8px;padding:8px 12px;background:#fff}
+.colcard h4{margin:0 0 6px;font-size:15px}
+.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:14px}
+.bar span.n{width:70px}
+.bar .b{height:16px;border-radius:4px;min-width:3px}
+.bar .v{font-weight:bold;min-width:110px}
+.fair{font-size:13px}
+.fair td,.fair th{padding:4px 8px}
+.ok{color:#26756D;font-weight:bold}.no{color:#C0392B;font-weight:bold}
+.alert{border:1px solid #E9C46A;background:#FFF8E1;border-radius:6px;padding:6px 10px;font-size:13px;margin:6px 0}
+.alert.good{border-color:#9FD3CC;background:#E3F5F3}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin:6px 0}
+.lg span{display:flex;gap:6px;align-items:center}
+@media print{body{background:#fff}.toolbar{display:none}main{box-shadow:none;padding:0;max-width:none}
+ .task{break-inside:avoid-page}textarea{resize:none}.ctrl button{display:none}}
+</style>
+</head>
+<body data-slug="Std05_Waermeleitung_Bildschirmexperiment_interaktiv">
+<div class="toolbar">
+  <button onclick="speichern()" title="Lädt das ausgefüllte Arbeitsblatt als Datei herunter – diese Datei gibst du in Teams ab.">💾 Speichern / Abgeben</button>
+  <button class="sec" onclick="drucken()" title="Drucken oder als PDF speichern">🖨 Drucken / PDF</button>
+  <button class="sec" onclick="leeren()">Alles löschen</button>
+  <span class="hint">Deine Eingaben werden in diesem Browser automatisch gemerkt.</span>
+</div>
+<main>
+<p class="kicker">WÄRME IN UNSERER WELT · STUNDE 5 · BILDSCHIRMEXPERIMENT</p>
+<h1>Wärmeleitung</h1>
+<p class="sub">Der Löffel steckt nur mit der Spitze im heißen Tee – warum wird der Griff warm?</p>
+<div class="meta"><label>Name: <input type="text" id="name" autocomplete="off"></label><label>Klasse: <input type="text" id="klasse" style="min-width:60px"></label><label>Datum: <input type="text" id="datum"></label></div>
+
+<section class="box ziel"><h3>Das lernst du heute</h3><ul>
+<li>Du kannst vor dem Versuch eine Vermutung zur Reihenfolge aufstellen und danach beobachten und protokollieren.</li>
+<li>Du kannst Wärmeleitung mit dem Teilchenmodell erklären.</li>
+<li>Du kannst gute und schlechte Wärmeleiter nennen.</li>
+<li>Du kannst einen fairen Vergleichsversuch planen und Messwerte bewerten.</li></ul></section>
+<section class="box tipp"><h3>So geht’s</h3>
+<p>Das ist ein <b>Bildschirmexperiment</b>: Du bedienst das Wärmeleitungsgerät am Computer oder iPad. Im Zeitraffer vergehen 10 Minuten in wenigen Sekunden, mit dem Zeitregler kannst du jederzeit vor- und zurückspulen. <b>Trage immer zuerst deine Vermutung ein</b> – erst dann lässt sich die Flamme einschalten.</p>
+<p>Dauer: ca. 40–45 min. Aufgabe 6 ★ ist eine Erweiterung (gern als Hausübung).</p></section>
+
+<section class="task"><h2 style="border-color:#2F6F8F;color:#2F6F8F">Aufgabe 1 &nbsp;Der Löffel im Tee <span class="badge b-basis">Basis</span></h2>
+<section class="box kontext"><h3>Kennst du das?</h3><p>Aylin rührt ihren heißen Tee um und lässt den Metalllöffel im Becher stehen – nur die Spitze taucht in den Tee. Nach einer Minute greift sie den Griff an: Er ist warm!</p></section>
+<p class="step"><b>a)</b> Was vermutest du: Woher kommt die Wärme im Griff? Wie kommt sie dorthin? Schreibe deine Vermutung auf.</p>
+<textarea class="lines" id="f1" rows="3" aria-label="Vermutung Löffel"></textarea>
+</section>
+
+<section class="task"><h2 style="border-color:#26756D;color:#26756D">Aufgabe 2 &nbsp;Versuch: Vier Stäbe über einer Flamme <span class="badge b-basis">Basis</span><span class="badge b-dev">am Bildschirm</span></h2>
+<p>Im Wärmeleitungsgerät ragen vier gleich lange und gleich dicke Stäbe aus <b>Kupfer, Aluminium, Eisen und Glas</b> in eine gemeinsame Flamme. Am Ende jedes Stabes klebt ein <b>Wachstropfen</b>, der bei etwa 60 °C schmilzt und abfällt. Du beobachtest, in welcher <b>Reihenfolge</b> die Tropfen fallen. (Der Brenner bleibt in der Simulation 10 Minuten an.)</p>
+<p class="step"><b>a)</b> <b>Vermutung:</b> Trage in die Spalte „Vermutung“ die Reihenfolge ein (1 = fällt zuerst, 4 = fällt zuletzt oder nie). Jede Zahl nur einmal.</p>
+<div class="tw"><table><thead><tr><th>Stab</th><th>Vermutung (1–4)</th><th>Beobachtung (1–4)</th><th>Zeit bis der Tropfen fällt</th></tr></thead><tbody>
+<tr><th class="rowh">Kupfer</th><td class="in"><select id="a_p0" aria-label="Vermutung Kupfer"></select></td><td class="in"><input type="text" id="b_o0" aria-label="Beobachtung Kupfer"></td><td class="in"><input type="text" id="b_t0" placeholder="z. B. 12 s" aria-label="Zeit Kupfer"></td></tr>
+<tr><th class="rowh">Aluminium</th><td class="in"><select id="a_p1" aria-label="Vermutung Aluminium"></select></td><td class="in"><input type="text" id="b_o1" aria-label="Beobachtung Aluminium"></td><td class="in"><input type="text" id="b_t1" aria-label="Zeit Aluminium"></td></tr>
+<tr><th class="rowh">Eisen</th><td class="in"><select id="a_p2" aria-label="Vermutung Eisen"></select></td><td class="in"><input type="text" id="b_o2" aria-label="Beobachtung Eisen"></td><td class="in"><input type="text" id="b_t2" aria-label="Zeit Eisen"></td></tr>
+<tr><th class="rowh">Glas</th><td class="in"><select id="a_p3" aria-label="Vermutung Glas"></select></td><td class="in"><input type="text" id="b_o3" aria-label="Beobachtung Glas"></td><td class="in"><input type="text" id="b_t3" aria-label="Zeit Glas"></td></tr>
+</tbody></table></div>
+<p class="step"><b>b)</b> Starte den Versuch und beobachte. Trage die Beobachtung (1–4) und die ungefähre <b>Zeit mit Einheit</b> in die Tabelle ein. Fällt ein Tropfen gar nicht, schreibe „fällt nicht“.</p>
+<div class="lab" id="labA"></div>
+<p class="step"><b>c)</b> Stimmte deine Vermutung? Was hat dich überrascht?</p>
+<textarea class="lines" id="f2" rows="3" aria-label="Vergleich Vermutung"></textarea>
+<p class="step"><b>d)</b> Lies im <b>Diagramm</b> ab (Zeitregler auf 10 min stellen):</p>
+<p class="step">Bei welcher Temperatur fällt ein Wachstropfen ungefähr ab? <input type="text" class="blank" id="f3" style="width:5em" aria-label="Schmelztemperatur"> °C &nbsp; Wie warm ist das Glas an der Stelle des Tropfens nach 10 min? <input type="text" class="blank" id="f4" style="width:5em" aria-label="Glas nach 10 min"> °C</p>
+<p class="step"><b>e)</b> Fahre mit der Maus (oder dem Finger) über den Glasstab: Am Flammenende ist er sehr heiß, am Tropfen aber noch kalt. Was sagt dir das über die Wärmeleitung von Glas?</p>
+<textarea class="lines" id="f5" rows="2" aria-label="Glas Wärmeleitung"></textarea>
+</section>
+
+<section class="task"><h2 style="border-color:#4E4380;color:#4E4380">Aufgabe 3 &nbsp;Erklärung mit der Teilchen-Lupe <span class="badge b-basis">Basis</span><span class="badge b-dev">am Bildschirm</span></h2>
+<p>Alle Stoffe bestehen aus Teilchen. Die <b>Teilchen-Lupe</b> zeigt ein Stück des Stabes so stark vergrößert, dass du einzelne Teilchen siehst. Je wärmer es ist, desto stärker schwingen die Teilchen um ihren Platz. Die Lupe benutzt dieselbe Zeit wie dein Versuch in Aufgabe 2.</p>
+<div class="lab" id="labL"></div>
+<p class="step"><b>a)</b> Wähle Kupfer und stelle t = 10 s, dann t = 60 s ein. Beschreibe, was sich nahe der Flamme und was sich weiter rechts im Stab verändert.</p>
+<textarea class="lines" id="f6" rows="3" aria-label="Beschreibung Lupe"></textarea>
+<p class="step"><b>b)</b> Klicke ein Teilchen in der Mitte des Stabes an und lass den Versuch laufen. Wandert dieses Teilchen mit der Wärme nach rechts? Beschreibe seine Bewegung.</p>
+<textarea class="lines" id="f7" rows="2" aria-label="Bewegung Teilchen"></textarea>
+<p class="step"><b>c)</b> Vergleiche Kupfer und Glas bei t = 60 s. Was ist in der Lupe anders? Wie hängt das mit dem Ergebnis in Aufgabe 2 zusammen?</p>
+<textarea class="lines" id="f8" rows="3" aria-label="Vergleich Kupfer Glas"></textarea>
+<p class="step"><b>d)</b> Ergänze den Satz mit diesen Wörtern:</p>
+<div class="wordbox"><b>Energie · Nachbarteilchen · Ort · Bewegung</b></div>
+<p>Bei der Wärmeleitung geben die Teilchen ihre <input type="text" class="blank" id="f9" style="width:8em" aria-label="Lücke 1"> (Bewegungs-)<input type="text" class="blank" id="f10" style="width:8em" aria-label="Lücke 2"> an die <input type="text" class="blank" id="f11" style="width:9em" aria-label="Lücke 3"> weiter. Die Teilchen selbst bleiben an ihrem <input type="text" class="blank" id="f12" style="width:6em" aria-label="Lücke 4">.</p>
+<section class="box lila"><h3>Modell</h3><p>Die Lupe ist ein Modell: Es sind viel weniger Teilchen gezeichnet als in Wirklichkeit, und die Schwingungen sind stark übertrieben. Gezeigt wird, wie sich die Wärme (Bewegungsenergie der Teilchen) ausbreitet – nicht, wie ein echter Stab aufgebaut ist.</p></section>
+</section>
+
+<section class="task"><h2 style="border-color:#2F6F8F;color:#2F6F8F">Aufgabe 4 &nbsp;Gute und schlechte Wärmeleiter <span class="badge b-basis">Basis</span><span class="badge b-erw">Erweiterung ★ (b)</span></h2>
+<p class="step"><b>a)</b> Ordne zu: Welche Stoffe sind gute, welche schlechte Wärmeleiter (Wärmedämmer)? Nutze deine Beobachtungen aus Aufgabe 2 und dein Alltagswissen.</p>
+<div class="tw"><table><thead><tr><th>Stoff</th><th style="text-align:center">gut</th><th style="text-align:center">schlecht</th><th>Stoff</th><th style="text-align:center">gut</th><th style="text-align:center">schlecht</th></tr></thead><tbody>
+<tr><th class="rowh">Kupfer</th><td class="c"><input type="radio" name="z0" id="z0_g" aria-label="Kupfer gut"></td><td class="c"><input type="radio" name="z0" id="z0_s" aria-label="Kupfer schlecht"></td><th class="rowh">Wolle</th><td class="c"><input type="radio" name="z4" id="z4_g" aria-label="Wolle gut"></td><td class="c"><input type="radio" name="z4" id="z4_s" aria-label="Wolle schlecht"></td></tr>
+<tr><th class="rowh">Holz</th><td class="c"><input type="radio" name="z1" id="z1_g" aria-label="Holz gut"></td><td class="c"><input type="radio" name="z1" id="z1_s" aria-label="Holz schlecht"></td><th class="rowh">Luft</th><td class="c"><input type="radio" name="z5" id="z5_g" aria-label="Luft gut"></td><td class="c"><input type="radio" name="z5" id="z5_s" aria-label="Luft schlecht"></td></tr>
+<tr><th class="rowh">Styropor</th><td class="c"><input type="radio" name="z2" id="z2_g" aria-label="Styropor gut"></td><td class="c"><input type="radio" name="z2" id="z2_s" aria-label="Styropor schlecht"></td><th class="rowh">Eisen</th><td class="c"><input type="radio" name="z6" id="z6_g" aria-label="Eisen gut"></td><td class="c"><input type="radio" name="z6" id="z6_s" aria-label="Eisen schlecht"></td></tr>
+<tr><th class="rowh">Aluminium</th><td class="c"><input type="radio" name="z3" id="z3_g" aria-label="Aluminium gut"></td><td class="c"><input type="radio" name="z3" id="z3_s" aria-label="Aluminium schlecht"></td><th class="rowh">Glas</th><td class="c"><input type="radio" name="z7" id="z7_g" aria-label="Glas gut"></td><td class="c"><input type="radio" name="z7" id="z7_s" aria-label="Glas schlecht"></td></tr>
+</tbody></table></div>
+<p class="step"><b>b) ★</b> Baue dein eigenes Wärmeleitungsgerät: Wähle für jeden Stab einen Stoff (auch Messing, Edelstahl und Keramik sind dabei), stelle eine Vermutung auf und starte. Notiere die Stoffe in der Reihenfolge, in der die Tropfen fallen.</p>
+<div class="lab" id="labC"></div>
+<textarea class="lines" id="f13" rows="2" aria-label="Reihenfolge Prüfstand"></textarea>
+<p class="step"><b>c) ★</b> Edelstahl besteht hauptsächlich aus Eisen. Vergleiche, wie Edelstahl und Eisen leiten. Was folgt daraus für die Frage „Wie gut leitet ein Stoff?“</p>
+<textarea class="lines" id="f14" rows="3" aria-label="Edelstahl und Eisen"></textarea>
+</section>
+
+<section class="task"><h2 style="border-color:#26756D;color:#26756D">Aufgabe 5 &nbsp;Fair vergleichen – Messwerte bewerten <span class="badge b-basis">Basis</span><span class="badge b-dev">am Bildschirm</span></h2>
+<section class="box kontext"><h3>Zwei Gruppen, zwei Ergebnisse</h3><p>Bei einem Schulversuch vergleichen zwei Gruppen Kupfer und Eisen. Gruppe A misst für den Eisenstab <b>210 s</b>, Gruppe B nur <b>40 s</b> – dabei ist Kupfer bei beiden nach 45 s dran. Hat Eisen bei Gruppe B etwa besser geleitet?</p></section>
+<p>Im <b>Versuchslabor</b> kannst du bei beiden Stäben den Abstand des Wachstropfens zur Flamme und die Dicke des Stabes einstellen. Die Zeiten werden sofort berechnet.</p>
+<div class="lab" id="labD"></div>
+<p class="step"><b>a)</b> Stelle <b>beide Stäbe gleich</b> ein (16 cm, 6 mm) und speichere die Messung im Protokoll. Welcher Stab ist zuerst dran?</p>
+<p class="step"><b>b)</b> Verändere <b>nur</b> den Abstand des Eisentropfens und speichere mindestens zwei weitere Messungen. Wie ändert sich die Zeit, wenn der Tropfen näher an der Flamme sitzt?</p>
+<div class="tw"><table><thead><tr><th>Nr.</th><th>Abstand Kupfer in cm</th><th>Abstand Eisen in cm</th><th>Dicke Kupfer in mm</th><th>Dicke Eisen in mm</th><th>Zeit Kupfer in s</th><th>Zeit Eisen in s</th></tr></thead><tbody>
+<tr><td class="c">1</td><td class="in"><input type="text" id="pr0_0" aria-label="Messung 1 Abstand Kupfer"></td><td class="in"><input type="text" id="pr0_1" aria-label="Messung 1 Abstand Eisen"></td><td class="in"><input type="text" id="pr0_2" aria-label="Messung 1 Dicke Kupfer"></td><td class="in"><input type="text" id="pr0_3" aria-label="Messung 1 Dicke Eisen"></td><td class="in"><input type="text" id="pr0_4" aria-label="Messung 1 Zeit Kupfer"></td><td class="in"><input type="text" id="pr0_5" aria-label="Messung 1 Zeit Eisen"></td></tr>
+<tr><td class="c">2</td><td class="in"><input type="text" id="pr1_0" aria-label="Messung 2 Abstand Kupfer"></td><td class="in"><input type="text" id="pr1_1" aria-label="Messung 2 Abstand Eisen"></td><td class="in"><input type="text" id="pr1_2" aria-label="Messung 2 Dicke Kupfer"></td><td class="in"><input type="text" id="pr1_3" aria-label="Messung 2 Dicke Eisen"></td><td class="in"><input type="text" id="pr1_4" aria-label="Messung 2 Zeit Kupfer"></td><td class="in"><input type="text" id="pr1_5" aria-label="Messung 2 Zeit Eisen"></td></tr>
+<tr><td class="c">3</td><td class="in"><input type="text" id="pr2_0" aria-label="Messung 3 Abstand Kupfer"></td><td class="in"><input type="text" id="pr2_1" aria-label="Messung 3 Abstand Eisen"></td><td class="in"><input type="text" id="pr2_2" aria-label="Messung 3 Dicke Kupfer"></td><td class="in"><input type="text" id="pr2_3" aria-label="Messung 3 Dicke Eisen"></td><td class="in"><input type="text" id="pr2_4" aria-label="Messung 3 Zeit Kupfer"></td><td class="in"><input type="text" id="pr2_5" aria-label="Messung 3 Zeit Eisen"></td></tr>
+<tr><td class="c">4</td><td class="in"><input type="text" id="pr3_0" aria-label="Messung 4 Abstand Kupfer"></td><td class="in"><input type="text" id="pr3_1" aria-label="Messung 4 Abstand Eisen"></td><td class="in"><input type="text" id="pr3_2" aria-label="Messung 4 Dicke Kupfer"></td><td class="in"><input type="text" id="pr3_3" aria-label="Messung 4 Dicke Eisen"></td><td class="in"><input type="text" id="pr3_4" aria-label="Messung 4 Zeit Kupfer"></td><td class="in"><input type="text" id="pr3_5" aria-label="Messung 4 Zeit Eisen"></td></tr>
+</tbody></table></div>
+<textarea class="lines" id="f15" rows="2" aria-label="Antwort a und b"></textarea>
+<p class="step"><b>c)</b> Stelle eine Einstellung ein, bei der Eisen etwa <b>40 s</b> braucht. Was hat Gruppe B vermutlich falsch gemacht? Warum ist der Vergleich dann nicht fair?</p>
+<textarea class="lines" id="f16" rows="3" aria-label="Gruppe B"></textarea>
+<p class="step"><b>d)</b> Plane den Versuch „Leitet Kupfer besser als Eisen?“ so, dass er fair ist. Fülle die Tabelle aus.</p>
+<div class="tw"><table><thead><tr><th>Das verändere ich</th><th>Das lasse ich gleich</th><th>Das messe ich</th></tr></thead><tbody><tr><td class="in"><textarea id="f17" rows="2" aria-label="verändere"></textarea></td><td class="in"><textarea id="f18" rows="2" aria-label="gleich"></textarea></td><td class="in"><textarea id="f19" rows="2" aria-label="messe"></textarea></td></tr></tbody></table></div>
+<p class="step"><b>e)</b> Ergänze die Regel: Bei einem fairen Vergleich ändere ich <input type="text" class="blank" id="f20" style="width:11em" aria-label="Regel 1"> und halte alles andere <input type="text" class="blank" id="f21" style="width:9em" aria-label="Regel 2">.</p>
+</section>
+
+<section class="task"><h2 style="border-color:#4E4380;color:#4E4380">Aufgabe 6 &nbsp;Welcher Stoff für den Topfgriff? <span class="badge b-erw">Erweiterung ★</span><span class="badge b-dev">am Bildschirm</span></h2>
+<section class="box kontext"><h3>Im Küchen-Test</h3><p>Leyla und Tobias entwerfen für ein Schulprojekt einen Nudeltopf. Der Topf steht auf dem Herd, das Wasser kocht (100 °C). Der Griff soll so lang sein, dass man ihn bei etwa 10 cm Abstand bequem anfassen kann – ohne sich zu verbrennen. Ab etwa <b>45 °C</b> fühlt sich ein Griff unangenehm heiß an.</p></section>
+<div class="lab" id="labE"></div>
+<p class="step"><b>a)</b> Lies im Diagramm ab, wie warm der Griff an der Hand nach <b>2 min</b> und nach <b>10 min</b> ist (Handposition 10 cm).</p>
+<div class="tw"><table><thead><tr><th>Griff aus …</th><th>nach 2 min in °C</th><th>nach 10 min in °C</th><th>Griff aus …</th><th>nach 2 min in °C</th><th>nach 10 min in °C</th></tr></thead><tbody>
+<tr><th class="rowh">Kupfer</th><td class="in"><input type="text" id="g0_0" aria-label="Kupfer 2 min"></td><td class="in"><input type="text" id="g0_1" aria-label="Kupfer 10 min"></td><th class="rowh">Edelstahl</th><td class="in"><input type="text" id="g3_0" aria-label="Edelstahl 2 min"></td><td class="in"><input type="text" id="g3_1" aria-label="Edelstahl 10 min"></td></tr>
+<tr><th class="rowh">Aluminium</th><td class="in"><input type="text" id="g1_0" aria-label="Aluminium 2 min"></td><td class="in"><input type="text" id="g1_1" aria-label="Aluminium 10 min"></td><th class="rowh">Holz</th><td class="in"><input type="text" id="g4_0" aria-label="Holz 2 min"></td><td class="in"><input type="text" id="g4_1" aria-label="Holz 10 min"></td></tr>
+<tr><th class="rowh">Eisen</th><td class="in"><input type="text" id="g2_0" aria-label="Eisen 2 min"></td><td class="in"><input type="text" id="g2_1" aria-label="Eisen 10 min"></td><th class="rowh">Kunststoff</th><td class="in"><input type="text" id="g5_0" aria-label="Kunststoff 2 min"></td><td class="in"><input type="text" id="g5_1" aria-label="Kunststoff 10 min"></td></tr>
+</tbody></table></div>
+<p class="step"><b>b)</b> Welchen Stoff empfiehlst du für den Griff? Begründe mit Messwerten aus der Tabelle.</p>
+<textarea class="lines" id="f22" rows="3" aria-label="Empfehlung Griff"></textarea>
+<p class="step"><b>c)</b> Der Topf selbst besteht fast immer aus Metall, sein Griff aber nicht. Erkläre, warum beide Stoffe jeweils gut gewählt sind.</p>
+<textarea class="lines" id="f23" rows="3" aria-label="Topf und Griff"></textarea>
+<p class="step"><b>d)</b> Verkürze den Griff, indem du die Handposition auf 4 cm stellst. Was ändert sich bei Eisen, was bei Edelstahl? Was bedeutet das für die Länge von Griffen?</p>
+<textarea class="lines" id="f24" rows="3" aria-label="Griff kürzer"></textarea>
+</section>
+
+<section class="task"><h2 style="border-color:#2F6F8F;color:#2F6F8F">Aufgabe 7 &nbsp;Stimmt das? <span class="badge b-basis">Basis</span></h2>
+<div class="tw"><table><thead><tr><th>Aussage</th><th style="text-align:center">stimmt</th><th style="text-align:center">stimmt nicht</th></tr></thead><tbody>
+<tr><td>Beim Leiten wandert das heiße Metall durch den Stab.</td><td class="c"><input type="radio" name="s0" id="s0_a" aria-label="stimmt"></td><td class="c"><input type="radio" name="s0" id="s0_b" aria-label="stimmt nicht"></td></tr>
+<tr><td>Glas leitet die Wärme fast so gut wie Metall.</td><td class="c"><input type="radio" name="s1" id="s1_a" aria-label="stimmt"></td><td class="c"><input type="radio" name="s1" id="s1_b" aria-label="stimmt nicht"></td></tr>
+<tr><td>Wärmeleitung gibt es auch ohne Stoff, zum Beispiel im leeren Weltraum.</td><td class="c"><input type="radio" name="s2" id="s2_a" aria-label="stimmt"></td><td class="c"><input type="radio" name="s2" id="s2_b" aria-label="stimmt nicht"></td></tr>
+</tbody></table></div>
+<p class="step">Wähle eine Aussage, die du als „stimmt nicht“ markiert hast, und schreibe sie so um, dass sie stimmt.</p>
+<textarea class="lines" id="f25" rows="2" aria-label="Aussage verbessern"></textarea>
+</section>
+
+<section class="box merke" style="margin-top:28px"><h3>Merke</h3>
+<ul><li>Bei der <b>Wärmeleitung</b> geben die Teilchen ihre Bewegungsenergie an die Nachbarteilchen weiter. Der Stoff bleibt an seinem Ort.</li>
+<li><b>Gute Wärmeleiter:</b> Metalle (Kupfer, Aluminium, Eisen). <b>Schlechte Wärmeleiter (Wärmedämmer):</b> Holz, Kunststoff, Glas, Styropor, Wolle, Luft.</li>
+<li>Wärmeleitung braucht einen Stoff.</li></ul></section>
+
+<div class="tw ichkann"><table><thead><tr><th>Ich kann …</th><th>sicher</th><th>teilweise</th><th>noch nicht</th></tr></thead><tbody>
+<tr><td>Wärmeleitung mit dem Teilchenmodell erklären</td><td class="c"><input type="radio" name="ik0" id="ik0_0" aria-label="sicher"></td><td class="c"><input type="radio" name="ik0" id="ik0_1" aria-label="teilweise"></td><td class="c"><input type="radio" name="ik0" id="ik0_2" aria-label="noch nicht"></td></tr>
+<tr><td>gute und schlechte Wärmeleiter nennen</td><td class="c"><input type="radio" name="ik1" id="ik1_0" aria-label="sicher"></td><td class="c"><input type="radio" name="ik1" id="ik1_1" aria-label="teilweise"></td><td class="c"><input type="radio" name="ik1" id="ik1_2" aria-label="noch nicht"></td></tr>
+<tr><td>einen fairen Vergleichsversuch planen</td><td class="c"><input type="radio" name="ik2" id="ik2_0" aria-label="sicher"></td><td class="c"><input type="radio" name="ik2" id="ik2_1" aria-label="teilweise"></td><td class="c"><input type="radio" name="ik2" id="ik2_2" aria-label="noch nicht"></td></tr>
+<tr><td>Messwerte und Diagramme zu Versuchen auswerten</td><td class="c"><input type="radio" name="ik3" id="ik3_0" aria-label="sicher"></td><td class="c"><input type="radio" name="ik3" id="ik3_1" aria-label="teilweise"></td><td class="c"><input type="radio" name="ik3" id="ik3_2" aria-label="noch nicht"></td></tr>
+</tbody></table></div>
+
+<section class="box tipp"><h3>Ausblick</h3><p>Warum fühlt sich Metall kälter an als Holz, obwohl beide im selben Raum liegen? In der nächsten Stunde messen wir nach und erklären es mit der Wärmeleitung.</p></section>
+
+<p class="codes">Kompetenz: WK2 – Experimente zur thermischen Energieübertragung durchführen und die Ergebnisse interpretieren (E) · Anwendungsbereich: Thermische Übertragung von Energie (Wärmeleitung), Modellvorstellungen (Teilchenmodell)</p>
+<footer>Wärme in unserer Welt · 4. Klasse · Std. 5 · Quellen und Bildnachweise: alle Abbildungen und Simulationen sind eigene Werke. Die Simulation berechnet die Wärmeleitung in einem Stab mit Wärmeverlust an die Luft; Stoffwerte sind gerundete Richtwerte, die Zeiten sind Modellwerte und können von echten Versuchen abweichen.</footer>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var NS='http://www.w3.org/2000/svg';
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function fmtT(s){s=Math.round(s);var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r+' min'}
+function fmtS(s){return Math.round(s)+' s'}
+
+/* ---------- Stoffe ---------- */
+var AMB=20;
+var MAT={
+ Cu:{n:'Kupfer',k:400,rho:8960,c:385,col:[201,131,90]},
+ Al:{n:'Aluminium',k:237,rho:2700,c:900,col:[195,203,211]},
+ Me:{n:'Messing',k:110,rho:8500,c:380,col:[212,177,90]},
+ Fe:{n:'Eisen',k:80,rho:7870,c:450,col:[125,131,140]},
+ St:{n:'Edelstahl',k:15,rho:7900,c:500,col:[169,174,181]},
+ Gl:{n:'Glas',k:1.0,rho:2500,c:840,col:[205,230,241]},
+ Ke:{n:'Keramik',k:1.5,rho:2400,c:800,col:[232,224,212]},
+ Ho:{n:'Holz',k:0.15,rho:600,c:1700,col:[185,138,86]},
+ Ku:{n:'Kunststoff',k:0.25,rho:1300,c:1500,col:[217,108,108]}
+};
+var COL=['#E07A5F','#2F6F8F','#4E4380','#26756D','#B8860B','#7A7F87'];
+var DASH=['','7 4','2 4','10 4 2 4','5 3 1 3',''];
+var RANKG=['①','②','③','④'];
+
+/* ---------- Wärmeleitungs-Simulation (1D, implizit) ---------- */
+var CACHE={};
+function solve(mat,o){
+  var key=mat+'|'+[o.L,o.N,o.Tf,o.heatLen,o.xd,o.d,o.h,o.Tm,o.tmax,o.keep?1:0].join(',');
+  if(CACHE[key])return CACHE[key];
+  var m=MAT[mat],N=o.N,dx=o.L/(N-1),dt=0.25,steps=Math.round(o.tmax/dt);
+  var a=m.k/(m.rho*m.c),loss=4*o.h/(m.rho*m.c*o.d),r=a*dt/(dx*dx);
+  var nh=Math.round(o.heatLen/dx),xi=Math.round(o.xd/dx);
+  var A=new Float64Array(N),B=new Float64Array(N),C=new Float64Array(N),cp=new Float64Array(N),den=new Float64Array(N),dp=new Float64Array(N);
+  for(var i=0;i<N;i++){A[i]=-r;B[i]=1+2*r+loss*dt;C[i]=-r}
+  B[N-1]=1+r+loss*dt;C[N-1]=0;
+  for(i=0;i<=nh;i++){A[i]=0;B[i]=1;C[i]=0}
+  den[0]=B[0];cp[0]=C[0]/den[0];
+  for(i=1;i<N;i++){den[i]=B[i]-A[i]*cp[i-1];cp[i]=C[i]/den[i]}
+  var T=new Float64Array(N),b=new Float64Array(N);
+  for(i=0;i<N;i++)T[i]=(i<=nh)?o.Tf:AMB;
+  var frames=o.keep?new Float32Array(N*(steps+1)):null;
+  var series=new Float32Array(steps+1);
+  if(frames)for(i=0;i<N;i++)frames[i]=T[i];
+  series[0]=T[xi];var tD=null;
+  for(var s=1;s<=steps;s++){
+    for(i=0;i<N;i++)b[i]=(i<=nh)?o.Tf:T[i]+loss*dt*AMB;
+    dp[0]=b[0]/den[0];
+    for(i=1;i<N;i++)dp[i]=(b[i]-A[i]*dp[i-1])/den[i];
+    T[N-1]=dp[N-1];
+    for(i=N-2;i>=0;i--)T[i]=dp[i]-cp[i]*T[i+1];
+    if(frames){var base=s*N;for(i=0;i<N;i++)frames[base+i]=T[i]}
+    series[s]=T[xi];
+    if(tD===null&&series[s]>=o.Tm)tD=((s-1)+(o.Tm-series[s-1])/(series[s]-series[s-1]))*dt;
+  }
+  var res={N:N,L:o.L,dt:dt,steps:steps,frames:frames,series:series,tDrop:tD,xi:xi};
+  CACHE[key]=res;return res;
+}
+var RODP={L:0.22,N:89,Tf:400,heatLen:0.02,xd:0.16,d:0.006,h:15,Tm:60,tmax:600,keep:true};
+function rodSol(mat,extra){var o={};for(var k in RODP)o[k]=RODP[k];if(extra)for(k in extra)o[k]=extra[k];return solve(mat,o)}
+
+/* ---------- Farben ---------- */
+function lerp(a,b,t){return a+(b-a)*t}
+function heatRGB(base,f){
+  var org=[242,140,40],red=[224,57,31],c;
+  if(f<0.5){var t=f*2;c=[lerp(base[0],org[0],t),lerp(base[1],org[1],t),lerp(base[2],org[2],t)]}
+  else{var u=(f-0.5)*2;c=[lerp(org[0],red[0],u),lerp(org[1],red[1],u),lerp(org[2],red[2],u)]}
+  return 'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')';
+}
+function tempHSL(T){var f=clamp((T-AMB)/380,0,1),a=[60,120,200],m=[250,232,190],r=[224,57,31],c;
+  if(f<0.5){var t=f*2;c=[lerp(a[0],m[0],t),lerp(a[1],m[1],t),lerp(a[2],m[2],t)]}else{var u=(f-0.5)*2;c=[lerp(m[0],r[0],u),lerp(m[1],r[1],u),lerp(m[2],r[2],u)]}
+  return 'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')'}
+
+/* ---------- Diagramm als SVG-Text ---------- */
+function chartSVG(o){
+  var W=760,H=o.h||240,L=56,R=16,T=18,Bm=40;
+  function X(t){return L+(W-L-R)*t/o.tmax}
+  function Y(v){return T+(H-T-Bm)*(1-v/o.ymax)}
+  var g='';
+  o.yticks.forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#E3E8EE"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#5B6475">'+v+'</text>'});
+  for(var t=0;t<=o.tmax;t+=100)g+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="#EEF1F5"/><text x="'+X(t)+'" y="'+(H-Bm+15)+'" font-size="11" text-anchor="middle" fill="#5B6475">'+t+'</text>';
+  g+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="#9AA6B2"/><line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-Bm)+'" y2="'+(H-Bm)+'" stroke="#9AA6B2"/>';
+  g+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-6)+'" font-size="12" text-anchor="middle" fill="#5B6475">Zeit in s</text>';
+  g+='<text transform="translate(14,'+(T+(H-T-Bm)/2)+') rotate(-90)" font-size="12" text-anchor="middle" fill="#5B6475">'+o.ylabel+'</text>';
+  if(o.hline){g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(o.hline.v)+'" y2="'+Y(o.hline.v)+'" stroke="#C0392B" stroke-dasharray="6 4"/><text x="'+(W-R-4)+'" y="'+(Y(o.hline.v)-5)+'" font-size="11" text-anchor="end" fill="#C0392B">'+o.hline.label+'</text>'}
+  o.series.forEach(function(s){
+    var pts='',last=Math.min(o.upto,s.vals.length-1);
+    for(var i=0;i<=last;i+=4){var tt=i*0.25;pts+=(pts?' L':'M')+X(tt).toFixed(1)+' '+Y(clamp(s.vals[i],0,o.ymax)).toFixed(1)}
+    if(last%4!==0){pts+=' L'+X(last*0.25).toFixed(1)+' '+Y(clamp(s.vals[last],0,o.ymax)).toFixed(1)}
+    g+='<path d="'+pts+'" fill="none" stroke="'+s.color+'" stroke-width="'+(s.w||2.5)+'"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+'/>';
+    if(o.marks&&s.mark!=null){g+='<circle cx="'+X(s.mark)+'" cy="'+Y(o.hline?o.hline.v:0)+'" r="4.5" fill="'+s.color+'" stroke="#fff" stroke-width="1.5"/>'}
+  });
+  if(o.tNow!=null&&o.tNow>0){g+='<line x1="'+X(o.tNow)+'" x2="'+X(o.tNow)+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="#34374A" stroke-width="1" stroke-dasharray="2 3"/>'}
+  if(o.legend){var lx=L+12,ly=T+4;o.series.forEach(function(s,i){g+='<line x1="'+lx+'" x2="'+(lx+26)+'" y1="'+(ly+6)+'" y2="'+(ly+6)+'" stroke="'+s.color+'" stroke-width="3"'+(s.dash?' stroke-dasharray="'+s.dash+'"':'')+'/><text x="'+(lx+32)+'" y="'+(ly+10)+'" font-size="12" fill="#34374A">'+s.name+'</text>';lx+=32+s.name.length*7+22})}
+  return g;
+}
+
+/* ---------- Zeit-Steuerung (gemeinsam) ---------- */
+var LABS=[];
+function TimeCtl(self,root,o){
+  self.t=0;self.playing=false;self.tmax=o.tmax;self.speed=o.speed||20;self.listeners=[];self.dirty=true;
+  var go=root.querySelector('.go'),sl=root.querySelector('.tsl'),sp=root.querySelector('.spd'),tl=root.querySelector('.tlab'),rs=root.querySelector('.rst');
+  self.ui={go:go,sl:sl,tl:tl};
+  self.updateUI=function(){
+    if(sl)sl.value=self.t;
+    if(tl)tl.textContent=fmtT(self.t)+' ('+Math.round(self.t)+' s)';
+    if(go){go.textContent=self.playing?'⏸ Pause':(self.t<=0?o.startLabel:(self.t>=self.tmax?'↺ Nochmal':'▶ Weiter'));}
+    self.listeners.forEach(function(f){f()});
+  };
+  self.setT=function(v){self.t=clamp(+v,0,self.tmax);self.dirty=true;self.updateUI();self.render()};
+  self.userSet=function(v){if(self.canStart&&self.t<=0&&+v>0&&!self.canStart(true)){self.updateUI();return}self.playing=false;self.setT(v)};
+  self.toggle=function(){
+    if(self.playing){self.playing=false;self.updateUI();return}
+    if(self.t>=self.tmax)self.t=0;
+    if(self.t<=0&&self.canStart&&!self.canStart(true))return;
+    self.playing=true;self.updateUI();
+  };
+  self.reset=function(){self.playing=false;self.t=0;self.dirty=true;self.updateUI();self.render()};
+  self.tick=function(dt){if(!self.playing)return;self.t+=dt*self.speed;if(self.t>=self.tmax){self.t=self.tmax;self.playing=false}self.dirty=true;self.updateUI();self.render()};
+  if(go)go.addEventListener('click',self.toggle);
+  if(sl)sl.addEventListener('input',function(){self.userSet(sl.value)});
+  if(rs)rs.addEventListener('click',self.reset);
+  if(sp){sp.addEventListener('change',function(){self.speed=+sp.value});self.speed=+sp.value}
+  LABS.push(self);
+}
+var CTRL='<div class="ctrl"><button class="go" type="button"></button><button class="rst sec" type="button">↺ Neu aufbauen</button><label>Zeitraffer <select class="spd" data-nosave><option value="1">×1 (Echtzeit)</option><option value="5">×5</option><option value="10">×10</option><option value="20" selected>×20</option><option value="60">×60</option></select></label></div><div class="ctrl"><label style="flex:1 1 240px">Zeit <input type="range" class="tsl" min="0" max="600" step="1" value="0" data-nosave aria-label="Zeitregler"></label><output class="tlab">0:00 min</output></div>';
+
+/* ---------- Stäbe-Labor (Aufgabe 2 und 4) ---------- */
+function RodLab(root,cfg){
+  var self=this,id=cfg.id,n=4;
+  var X0=120,SC=560/22,RY=function(j){return 58+j*60};
+  self.id=id;self.mats=cfg.mats.slice();self.sols=[];self.preds=[];
+  var h='<h3>🔬 '+cfg.title+' <span class="badge b-dev">interaktiv</span></h3><p class="labnote">'+cfg.note+'</p>';
+  if(cfg.selectable){
+    var mo='';['Cu','Al','Me','Fe','St','Gl','Ke'].forEach(function(k){mo+='<option value="'+k+'">'+MAT[k].n+'</option>'});
+    h+='<div class="tw"><table class="setup"><thead><tr><th>Stab</th><th>Stoff</th><th>Vermutung (1 = fällt zuerst, 4 = zuletzt oder nie)</th></tr></thead><tbody>';
+    for(var i=0;i<n;i++)h+='<tr><th class="rowh">Stab '+(i+1)+'</th><td><select id="'+id+'_mat'+i+'" aria-label="Stoff Stab '+(i+1)+'">'+mo+'</select></td><td><select id="'+id+'_p'+i+'" aria-label="Vermutung Stab '+(i+1)+'"></select></td></tr>';
+    h+='</tbody></table></div>';
+  }
+  h+='<div class="gate"></div>'+CTRL+'<svg class="scene" viewBox="0 0 760 300" role="img" aria-label="Wärmeleitungsgerät mit vier Stäben"></svg><div class="probe">👆 Fahre mit der Maus (oder dem Finger) über einen Stab: Du siehst die Temperatur an dieser Stelle.</div><div class="chips"></div><svg class="chart" viewBox="0 0 760 240" role="img" aria-label="Temperatur am Wachstropfen"></svg><p class="labnote"><small>Modell: Die Flamme hält die ersten 2 cm jedes Stabes auf 400 °C. Die Wärme leitet sich durch den Stab und geht zum Teil an die Luft verloren. Der Wachstropfen sitzt 16 cm von der Flamme entfernt und fällt bei 60 °C.</small></p>';
+  root.innerHTML=h;
+  TimeCtl(self,root,{tmax:600,speed:20,startLabel:'▶ Flamme an'});
+  var svg=root.querySelector('.scene'),chart=root.querySelector('.chart'),chips=root.querySelector('.chips'),probe=root.querySelector('.probe'),gate=root.querySelector('.gate');
+  // Vermutungs-Selects
+  for(var j=0;j<n;j++){
+    var p=cfg.selectable?$(id+'_p'+j):$(cfg.predIds[j]);self.preds.push(p);
+    p.innerHTML='<option value="">–</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>';
+    p.addEventListener('change',function(){self.updateGate()});
+  }
+  if(cfg.selectable)for(j=0;j<n;j++){(function(j){var s=$(id+'_mat'+j);s.value=self.mats[j];s.addEventListener('change',function(){self.mats[j]=s.value;self.setMats();self.reset()})})(j)}
+  self.gateOK=function(){var v=self.preds.map(function(p){return p.value});if(v.indexOf('')>=0)return false;return v.slice().sort().join('')==='1234'};
+  self.updateGate=function(){var ok=self.gateOK();gate.className='gate'+((!ok&&self.t<=0)?' on':'');gate.textContent='Trage zuerst deine Vermutung ein: die Zahlen 1 bis 4, jede genau einmal. Dann lässt sich die Flamme einschalten.';self.ui.go.disabled=(!ok&&self.t<=0)};
+  self.canStart=function(show){var ok=self.gateOK();if(!ok&&show){gate.className='gate on'}return ok};
+  var oldUpdate=self.updateUI;self.updateUI=function(){oldUpdate();self.updateGate()};
+  // Szene
+  var defs=mk('defs',{},svg);
+  var lg=mk('linearGradient',{id:id+'_fl',x1:0,y1:1,x2:0,y2:0},defs);
+  mk('stop',{offset:'0','stop-color':'#2F6FD0','stop-opacity':.95},lg);mk('stop',{offset:'.25','stop-color':'#F7C948','stop-opacity':.95},lg);mk('stop',{offset:'1','stop-color':'#F28C28','stop-opacity':.35},lg);
+  var flame=mk('path',{d:'M145 268 C118 244 112 190 126 130 C132 96 138 60 145 26 C152 60 158 96 164 130 C178 190 172 244 145 268 Z',fill:'url(#'+id+'_fl)',opacity:0},svg);
+  mk('rect',{x:128,y:268,width:34,height:26,rx:3,fill:'#7A7F87'},svg);mk('rect',{x:120,y:290,width:50,height:8,rx:3,fill:'#5B6475'},svg);
+  mk('text',{x:145,y:262,'font-size':11,'text-anchor':'middle',fill:'#5B6475',opacity:0},svg);
+  var ft=mk('text',{x:145,y:16,'font-size':12,'text-anchor':'middle',fill:'#A0452E','font-weight':'bold'},svg);ft.textContent='Flamme';
+  // Lineal
+  mk('line',{x1:X0,x2:X0+22*SC,y1:24,y2:24,stroke:'#9AA6B2'},svg);
+  [0,4,8,12,16,20].forEach(function(cm){mk('line',{x1:X0+cm*SC,x2:X0+cm*SC,y1:20,y2:28,stroke:'#9AA6B2'},svg);var t=mk('text',{x:X0+cm*SC+(cm===0?10:0),y:14,'font-size':11,'text-anchor':'middle',fill:'#5B6475'},svg);if(cm!==0)t.textContent=cm+' cm'});
+  var NS_=44,segs=[],drops=[],lbls=[],ends=[],outl=[];
+  for(j=0;j<n;j++){
+    var y=RY(j),sg=[];
+    for(i=0;i<NS_;i++)sg.push(mk('rect',{x:X0+i*(22*SC/NS_),y:y-8,width:22*SC/NS_+0.6,height:16,fill:'#ccc'},svg));
+    segs.push(sg);
+    outl.push(mk('rect',{x:X0,y:y-8,width:22*SC,height:16,rx:4,fill:'none',stroke:'#5B6475','stroke-width':1.5},svg));
+    var lb=mk('text',{x:10,y:y+5,'font-size':14,'font-weight':'bold',fill:'#34374A'},svg);lbls.push(lb);
+    var dx=X0+16*SC;
+    var dr=mk('g',{},svg);mk('path',{d:'M'+(dx-3)+' '+(y+8)+' L'+(dx+3)+' '+(y+8)+' L'+(dx+2)+' '+(y+14)+' L'+(dx-2)+' '+(y+14)+' Z',fill:'#F2D16B',stroke:'#C9A227','stroke-width':1},dr);mk('ellipse',{cx:dx,cy:y+19,rx:6.5,ry:8,fill:'#F2D16B',stroke:'#C9A227','stroke-width':1.2},dr);drops.push(dr);
+    ends.push(mk('text',{x:X0+22*SC+8,y:y+5,'font-size':13,fill:'#34374A'},svg));
+  }
+  var wl=mk('text',{x:X0+16*SC,y:290,'font-size':11,'text-anchor':'middle',fill:'#5B6475'},svg);wl.textContent='Wachstropfen (schmilzt bei ≈ 60 °C)';
+  var hov=mk('line',{x1:0,x2:0,y1:0,y2:0,stroke:'#34374A','stroke-width':1.5,opacity:0},svg);
+  self.hover=null;
+  svg.addEventListener('pointermove',function(e){var r=svg.getBoundingClientRect(),sx=760/r.width,x=(e.clientX-r.left)*sx,y=(e.clientY-r.top)*sx;var jj=-1;for(var q=0;q<n;q++)if(Math.abs(y-RY(q))<24)jj=q;var cm=(x-X0)/SC;if(jj>=0&&cm>=0&&cm<=22)self.hover={j:jj,cm:cm};else self.hover=null;self.dirty=true;self.render()});
+  svg.addEventListener('pointerleave',function(){self.hover=null;self.dirty=true;self.render()});
+  self.setMats=function(){
+    for(var q=0;q<n;q++){self.sols[q]=rodSol(self.mats[q]);lbls[q].textContent=MAT[self.mats[q]].n}
+    // Rangfolge
+    var arr=[];for(q=0;q<n;q++)if(self.sols[q].tDrop!=null)arr.push({j:q,t:self.sols[q].tDrop});
+    arr.sort(function(a,b){return a.t-b.t});self.rank=[];arr.forEach(function(o,i){self.rank[o.j]=i+1});
+    self.dirty=true;
+  };
+  self.wasF=[false,false,false,false];self.fs=[-1,-1,-1,-1];self.animUntil=0;
+  self.render=function(){
+    var now=performance.now();
+    if(!self.dirty&&now>self.animUntil)return;
+    self.dirty=false;
+    var t=self.t,s=Math.min(self.sols[0].steps,Math.floor(t/0.25)),N=self.sols[0].N;
+    flame.setAttribute('opacity',t>0?(0.75+0.2*Math.sin(now/90)):0);
+    for(var q=0;q<n;q++){
+      var sol=self.sols[q],base=MAT[self.mats[q]].col,fr=sol.frames,b0=s*N;
+      for(var i=0;i<NS_;i++){var node=Math.min(N-1,Math.floor((i+0.5)*N/NS_));var f=clamp((fr[b0+node]-AMB)/380,0,1);segs[q][i].setAttribute('fill',heatRGB(base,f))}
+      var fallen=sol.tDrop!=null&&t>=sol.tDrop;
+      if(fallen&&!self.wasF[q]){self.wasF[q]=true;self.fs[q]=self.playing?now:-1;if(self.playing)self.animUntil=now+800}
+      if(!fallen){self.wasF[q]=false;self.fs[q]=-1}
+      if(!fallen){drops[q].setAttribute('transform','');drops[q].setAttribute('opacity',1)}
+      else if(self.fs[q]>0&&now-self.fs[q]<700){var u=(now-self.fs[q])/700;drops[q].setAttribute('transform','translate(0,'+(60*u*u).toFixed(1)+')');drops[q].setAttribute('opacity',1-u)}
+      else drops[q].setAttribute('opacity',0);
+      if(fallen)ends[q].textContent=RANKG[self.rank[q]-1]+' '+fmtS(sol.tDrop);
+      else if(t>=self.tmax)ends[q].textContent='fällt nicht';
+      else ends[q].textContent='';
+    }
+    // Hover
+    if(self.hover){var hq=self.hover.j,nd=clamp(Math.round(self.hover.cm/22*(N-1)),0,N-1);var TT=self.sols[hq].frames[b0m(s,N)+nd];
+      hov.setAttribute('x1',X0+self.hover.cm*SC);hov.setAttribute('x2',X0+self.hover.cm*SC);hov.setAttribute('y1',RY(hq)-14);hov.setAttribute('y2',RY(hq)+14);hov.setAttribute('opacity',1);
+      probe.innerHTML='<b>'+MAT[self.mats[hq]].n+'</b> · '+self.hover.cm.toFixed(1).replace('.',',')+' cm von der Flamme: <b>'+Math.round(TT)+' °C</b>';
+    }else{hov.setAttribute('opacity',0);probe.innerHTML='👆 Fahre mit der Maus (oder dem Finger) über einen Stab: Du siehst die Temperatur an dieser Stelle.'}
+    // Chips
+    var ch='';for(q=0;q<n;q++){var so=self.sols[q],fl=so.tDrop!=null&&t>=so.tDrop;
+      if(fl)ch+='<span class="chip done"><b>'+RANKG[self.rank[q]-1]+'</b> '+MAT[self.mats[q]].n+': '+fmtS(so.tDrop)+'</span>';
+      else if(t>=self.tmax)ch+='<span class="chip never">'+MAT[self.mats[q]].n+': fällt nicht (10 min)</span>';
+      else ch+='<span class="chip">'+MAT[self.mats[q]].n+': Tropfen hält</span>'}
+    chips.innerHTML=ch;
+    // Diagramm
+    var ser=[];for(q=0;q<n;q++)ser.push({name:MAT[self.mats[q]].n+(cfg.selectable?' (Stab '+(q+1)+')':''),color:COL[q],dash:DASH[q],vals:self.sols[q].series});
+    chart.innerHTML=chartSVG({tmax:600,ymax:300,yticks:[0,100,200,300],ylabel:'Temperatur am Tropfen in °C',series:ser,upto:s,tNow:t,hline:{v:60,label:'Wachs schmilzt (≈ 60 °C)'},legend:true});
+  };
+  function b0m(s,N){return s*N}
+  self.setMats();self.updateUI();self.render();
+  LABS.push({tick:null,reset:function(){self.reset()}});
+}
+
+/* ---------- Teilchen-Lupe ---------- */
+function Lupe(root,lab){
+  var self=this,COLS=38,ROWS=5,SX=17,SY=30,PX0=48,PY0=86;
+  var mo='';for(var i=0;i<4;i++)mo+='<option value="'+i+'">'+MAT[lab.mats[i]].n+'</option>';
+  root.innerHTML='<h3>🔍 Teilchen-Lupe <span class="badge b-dev">interaktiv</span></h3><p class="labnote">Wähle einen Stab. Klicke ein Teilchen an, um seinen Weg zu verfolgen (Spur und Heimatplatz).</p>'+
+  '<div class="ctrl"><label>Stab <select id="lupe_mat" aria-label="Stab wählen">'+mo+'</select></label><button class="go" type="button"></button><label style="flex:1 1 240px">Zeit <input type="range" class="tsl" min="0" max="600" step="1" value="0" data-nosave aria-label="Zeit Lupe"></label><output class="tlab">0:00 min</output></div><div class="gate"></div>'+
+  '<canvas class="lupe" width="760" height="292" aria-label="Teilchen-Lupe"></canvas><div class="probe"></div><p class="labnote"><small>Modell: stark vereinfacht und übertrieben – wenige Teilchen, große Schwingungen. Farbe = Temperatur (blau kalt, rot heiß).</small></p>';
+  var cv=root.querySelector('canvas'),ctx=cv.getContext('2d'),dpr=window.devicePixelRatio||1;
+  cv.width=760*dpr;cv.height=292*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var go=root.querySelector('.go'),sl=root.querySelector('.tsl'),tl=root.querySelector('.tlab'),gate=root.querySelector('.gate'),probe=root.querySelector('.probe'),ms=$('lupe_mat');
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  var P=[];for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++)P.push({c:c,r:r,ph:rnd()*6.283,ph2:rnd()*6.283,fq:0.8+0.4*rnd(),dir:rnd()*6.283});
+  self.sel={c:15,r:2};self.trail=[];
+  function syncUI(){sl.value=lab.t;tl.textContent=fmtT(lab.t)+' ('+Math.round(lab.t)+' s)';go.textContent=lab.playing?'⏸ Pause':(lab.t<=0?'▶ Versuch starten':(lab.t>=lab.tmax?'↺ Nochmal':'▶ Weiter'));var ok=lab.gateOK()||lab.t>0;gate.className='gate'+(ok?'':' on');gate.textContent='Trage zuerst in Aufgabe 2 deine Vermutung ein – dann kannst du den Versuch starten.'}
+  lab.listeners.push(function(){syncUI();self.trail=[]});
+  go.addEventListener('click',lab.toggle);sl.addEventListener('input',function(){lab.userSet(sl.value)});
+  ms.addEventListener('change',function(){self.trail=[]});
+  cv.addEventListener('pointerdown',function(e){var rc=cv.getBoundingClientRect(),k=760/rc.width,x=(e.clientX-rc.left)*k,y=(e.clientY-rc.top)*k;var best=null,bd=20;P.forEach(function(p){var d=Math.hypot(PX0+p.c*SX-x,PY0+p.r*SY-y);if(d<bd){bd=d;best=p}});if(best){self.sel={c:best.c,r:best.r};self.trail=[]}});
+  function tAt(sol,s,c){var pos=(c+0.5)/COLS*(sol.N-1),i0=Math.floor(pos),fr=pos-i0,b=s*sol.N;return lerp(sol.frames[b+i0],sol.frames[b+Math.min(sol.N-1,i0+1)],fr)}
+  self.frameRender=function(now){
+    var idx=+ms.value,sol=lab.sols[idx],s=Math.min(sol.steps,Math.floor(lab.t/0.25)),tt=now/1000;
+    ctx.clearRect(0,0,760,292);
+    // Flamme
+    var fx0=PX0-10,fx1=PX0+3.5*SX-9;
+    if(lab.t>0){var g=ctx.createLinearGradient(0,PY0-30,0,PY0+4*SY+30);g.addColorStop(0,'rgba(242,140,40,.05)');g.addColorStop(.5,'rgba(242,140,40,.28)');g.addColorStop(1,'rgba(47,111,208,.28)');ctx.fillStyle=g;ctx.fillRect(fx0,PY0-30,fx1-fx0,4*SY+60)}
+    ctx.fillStyle='#A0452E';ctx.font='bold 12px Arial';ctx.textAlign='center';ctx.fillText('Flamme',(fx0+fx1)/2,PY0-38);
+    // Wachstropfen-Marke
+    var wx=PX0+(16/22*COLS-0.5)*SX;ctx.strokeStyle='#C9A227';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(wx,PY0-30);ctx.lineTo(wx,PY0+4*SY+30);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#8A6D0B';ctx.font='12px Arial';ctx.fillText('Wachstropfen (16 cm)',wx,PY0-38);
+    // Wärmepfeil
+    ctx.strokeStyle='#9AA6B2';ctx.fillStyle='#9AA6B2';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(PX0+90,28);ctx.lineTo(PX0+330,28);ctx.stroke();ctx.beginPath();ctx.moveTo(PX0+330,22);ctx.lineTo(PX0+342,28);ctx.lineTo(PX0+330,34);ctx.fill();
+    ctx.fillStyle='#5B6475';ctx.textAlign='left';ctx.font='12px Arial';ctx.fillText('Wärme breitet sich im Stab aus',PX0+350,32);
+    // Teilchen
+    var selP=null,selPos=null;
+    P.forEach(function(p){
+      var T=tAt(sol,s,p.c),f=clamp((T-AMB)/380,0,1),amp=0.8+6.8*f,w=(8+9*f)*p.fq;
+      var hx=PX0+p.c*SX,hy=PY0+p.r*SY;
+      var x=hx+amp*Math.cos(p.dir)*Math.sin(w*tt+p.ph)+amp*0.4*Math.sin(w*1.3*tt+p.ph2),y=hy+amp*Math.sin(p.dir)*Math.sin(w*tt+p.ph)+amp*0.4*Math.cos(w*1.1*tt+p.ph2);
+      var isSel=(p.c===self.sel.c&&p.r===self.sel.r);
+      ctx.beginPath();ctx.arc(x,y,6,0,6.283);ctx.fillStyle=tempHSL(T);ctx.fill();ctx.lineWidth=isSel?2.5:1;ctx.strokeStyle=isSel?'#34374A':'rgba(52,55,74,.35)';ctx.stroke();
+      if(isSel){selP={T:T,x:x,y:y,hx:hx,hy:hy}}
+    });
+    if(selP){
+      self.trail.push([selP.x,selP.y]);if(self.trail.length>140)self.trail.shift();
+      ctx.beginPath();ctx.arc(selP.hx,selP.hy,10,0,6.283);ctx.setLineDash([3,3]);ctx.strokeStyle='#E07A5F';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
+      ctx.beginPath();self.trail.forEach(function(q,i){if(i===0)ctx.moveTo(q[0],q[1]);else ctx.lineTo(q[0],q[1])});ctx.strokeStyle='#E07A5F';ctx.lineWidth=1.8;ctx.stroke();
+      var cm=(self.sel.c+0.5)/COLS*22;probe.innerHTML='Markiertes Teilchen: Heimatplatz <b>'+cm.toFixed(1).replace('.',',')+' cm</b> von der Flamme · Temperatur dort <b>'+Math.round(selP.T)+' °C</b> · Abstand zum Heimatplatz: <b>'+Math.hypot(selP.x-selP.hx,selP.y-selP.hy).toFixed(1).replace('.',',')+' px</b> (gestrichelter Kreis = Heimatplatz)';
+    }
+    // Temperaturband + Lineal
+    var by=PY0+4*SY+44;
+    for(var c2=0;c2<COLS;c2++){ctx.fillStyle=tempHSL(tAt(sol,s,c2));ctx.fillRect(PX0+c2*SX-SX/2,by,SX+0.5,12)}
+    ctx.fillStyle='#5B6475';ctx.font='11px Arial';ctx.textAlign='center';
+    [0,4,8,12,16,20].forEach(function(cm2){var xx=PX0+(cm2/22*COLS-0.5)*SX;ctx.fillText(cm2+' cm',xx,by+26);ctx.strokeStyle='#9AA6B2';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xx,by+12);ctx.lineTo(xx,by+16);ctx.stroke()});
+  };
+  LABS.push(self);syncUI();
+}
+
+/* ---------- Fair-vergleichen-Labor (Aufgabe 5) ---------- */
+function FairLab(root){
+  var self=this,X0=120,SC=560/22;
+  root.innerHTML='<h3>🔬 Versuchslabor: Kupfer gegen Eisen <span class="badge b-dev">interaktiv</span></h3><p class="labnote">Stelle bei beiden Stäben den <b>Abstand des Wachstropfens</b> von der Flamme und die <b>Dicke</b> ein. Das Labor berechnet sofort, wann der Tropfen fällt.</p>'+
+  '<div class="twocol"><div class="colcard"><h4 style="color:#E07A5F">Kupferstab</h4><label class="slider">Abstand Tropfen – Flamme: <output id="d_pc_o">16</output> cm<input type="range" id="d_pc" min="6" max="20" step="1" value="16"></label><label class="slider">Dicke des Stabes: <output id="d_dc_o">6</output> mm<input type="range" id="d_dc" min="3" max="10" step="1" value="6"></label></div>'+
+  '<div class="colcard"><h4 style="color:#4E4380">Eisenstab</h4><label class="slider">Abstand Tropfen – Flamme: <output id="d_pf_o">16</output> cm<input type="range" id="d_pf" min="6" max="20" step="1" value="16"></label><label class="slider">Dicke des Stabes: <output id="d_df_o">6</output> mm<input type="range" id="d_df" min="3" max="10" step="1" value="6"></label></div></div>'+
+  '<svg class="mini" viewBox="0 0 760 170" role="img" aria-label="Aufbau Kupfer und Eisen"></svg>'+
+  '<div class="twocol" style="margin-top:8px"><div><div class="bar"><span class="n">Kupfer</span><div class="b" id="d_bc" style="background:#E07A5F"></div><span class="v" id="d_vc"></span></div><div class="bar"><span class="n">Eisen</span><div class="b" id="d_bf" style="background:#4E4380"></div><span class="v" id="d_vf"></span></div><div id="d_win"></div></div>'+
+  '<div class="tw" style="margin:0"><table class="fair"><thead><tr><th>Einstellung</th><th>Kupfer</th><th>Eisen</th><th></th></tr></thead><tbody id="d_ft"></tbody></table></div></div><div id="d_fair"></div>'+
+  '<div class="ctrl"><button type="button" id="d_save">📝 Messung ins Protokoll</button><button type="button" class="sec" id="d_eq">Beide gleich einstellen</button><span id="d_msg" style="font-size:13px;color:#5B6475"></span></div>'+
+  '<svg class="chart" viewBox="0 0 760 220" id="d_chart" role="img" aria-label="Temperaturverlauf am Tropfen"></svg><p class="labnote"><small>Modell wie in Aufgabe 2. Gleiche Flamme, gleiche Stablänge (22 cm). Verändert werden nur Tropfenposition und Dicke.</small></p>';
+  var svg=root.querySelector('.mini'),ch=$('d_chart');
+  var ids=['d_pc','d_dc','d_pf','d_df'];
+  function val(i){return +$(i).value}
+  self.compute=function(){
+    var pc=val('d_pc'),dc=val('d_dc'),pf=val('d_pf'),df=val('d_df');
+    $('d_pc_o').textContent=pc;$('d_dc_o').textContent=dc;$('d_pf_o').textContent=pf;$('d_df_o').textContent=df;
+    var sc=rodSol('Cu',{xd:pc/100,d:dc/1000,keep:false}),sf=rodSol('Fe',{xd:pf/100,d:df/1000,keep:false});
+    self.res={pc:pc,dc:dc,pf:pf,df:df,tc:sc.tDrop,tf:sf.tDrop};
+    // Szene
+    var g='<defs><linearGradient id="d_fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2F6FD0" stop-opacity=".9"/><stop offset=".3" stop-color="#F7C948" stop-opacity=".9"/><stop offset="1" stop-color="#F28C28" stop-opacity=".3"/></linearGradient></defs>';
+    g+='<path d="M145 160 C122 140 118 100 128 70 C133 50 140 30 145 10 C150 30 157 50 162 70 C172 100 168 140 145 160 Z" fill="url(#d_fl)"/>';
+    [[50,dc,pc,'#C9835A','Kupfer'],[118,df,pf,'#7D838C','Eisen']].forEach(function(r){
+      var y=r[0],hh=r[1]*3,x=X0+r[2]*SC;
+      g+='<rect x="'+X0+'" y="'+(y-hh/2)+'" width="'+(22*SC)+'" height="'+hh+'" rx="3" fill="'+r[3]+'" stroke="#5B6475"/>';
+      g+='<text x="10" y="'+(y+5)+'" font-size="14" font-weight="bold" fill="#34374A">'+r[4]+'</text>';
+      g+='<path d="M'+(x-3)+' '+(y+hh/2)+' L'+(x+3)+' '+(y+hh/2)+' L'+(x+2)+' '+(y+hh/2+6)+' L'+(x-2)+' '+(y+hh/2+6)+' Z" fill="#F2D16B" stroke="#C9A227"/><ellipse cx="'+x+'" cy="'+(y+hh/2+15)+'" rx="6.5" ry="8" fill="#F2D16B" stroke="#C9A227"/>';
+      g+='<text x="'+x+'" y="'+(y-hh/2-6)+'" font-size="11" text-anchor="middle" fill="#8A6D0B">'+r[2]+' cm</text>';
+    });
+    svg.innerHTML=g;
+    // Balken
+    function bar(t,b,v,col){$(b).style.width=(t==null?340:Math.max(3,t/600*340))+'px';$(v).textContent=t==null?'fällt nicht (10 min)':fmtS(t)}
+    bar(self.res.tc,'d_bc','d_vc');bar(self.res.tf,'d_bf','d_vf');
+    var first=(self.res.tc!=null&&(self.res.tf==null||self.res.tc<self.res.tf))?'Kupfer':((self.res.tf!=null&&(self.res.tc==null||self.res.tf<self.res.tc))?'Eisen':'keiner');
+    $('d_win').innerHTML='<div class="alert">Zuerst fällt der Tropfen bei: <b>'+first+'</b></div>';
+    // Fairness-Tabelle
+    function row(nm,a,b,same){return '<tr><th class="rowh">'+nm+'</th><td>'+a+'</td><td>'+b+'</td><td>'+(same?'<span class="ok">✔ gleich</span>':'<span class="no">✖ verschieden</span>')+'</td></tr>'}
+    $('d_ft').innerHTML='<tr><th class="rowh">Stoff</th><td>Kupfer</td><td>Eisen</td><td>(das untersuchen wir)</td></tr>'+row('Abstand',pc+' cm',pf+' cm',pc===pf)+row('Dicke',dc+' mm',df+' mm',dc===df)+row('Länge','22 cm','22 cm',true);
+    var diff=[];if(pc!==pf)diff.push('der Abstand');if(dc!==df)diff.push('die Dicke');
+    $('d_fair').innerHTML=diff.length?'<div class="alert"><span class="no">✖ Kein fairer Vergleich:</span> Es ist nicht nur der Stoff verschieden, sondern auch '+diff.join(' und ')+'.</div>':'<div class="alert good"><span class="ok">✔ Fairer Vergleich:</span> Nur der Stoff ist verschieden.</div>';
+    // Diagramm
+    ch.innerHTML=chartSVG({h:220,tmax:600,ymax:300,yticks:[0,100,200,300],ylabel:'Temperatur am Tropfen in °C',upto:2400,tNow:null,hline:{v:60,label:'Wachs schmilzt (≈ 60 °C)'},legend:true,series:[{name:'Kupfer',color:COL[0],dash:'',vals:sc.series},{name:'Eisen',color:COL[2],dash:DASH[2]+' ',vals:sf.series}]});
+  };
+  ids.forEach(function(i){$(i).addEventListener('input',self.compute)});
+  $('d_eq').addEventListener('click',function(){['d_pc','d_pf'].forEach(function(i){$(i).value=16});['d_dc','d_df'].forEach(function(i){$(i).value=6});self.compute()});
+  $('d_save').addEventListener('click',function(){
+    for(var r=0;r<4;r++){var empty=true;for(var c=0;c<6;c++)if($('pr'+r+'_'+c).value!=='')empty=false;
+      if(empty){var R=self.res,vals=[R.pc,R.pf,R.dc,R.df,R.tc==null?'fällt nicht':Math.round(R.tc),R.tf==null?'fällt nicht':Math.round(R.tf)];for(c=0;c<6;c++){var el=$('pr'+r+'_'+c);el.value=vals[c];el.dispatchEvent(new Event('input',{bubbles:true}))}
+        $('d_msg').textContent='Gespeichert als Messung '+(r+1)+'.';return}}
+    $('d_msg').textContent='Das Protokoll ist voll (4 Messungen). Lösche eine Zeile von Hand.';
+  });
+  self.reset=function(){$('d_eq').click();$('d_msg').textContent=''};
+  self.compute();LABS.push({reset:function(){self.compute()}});
+}
+
+/* ---------- Topfgriff-Labor (Aufgabe 6) ---------- */
+function GriffLab(root){
+  var self=this,KEYS=['Cu','Al','Fe','St','Ho','Ku'],PX=150,SC=30;
+  var mo='';KEYS.forEach(function(k,i){mo+='<option value="'+i+'">'+MAT[k].n+'</option>'});
+  root.innerHTML='<h3>🔬 Topfgriff-Test <span class="badge b-dev">interaktiv</span></h3><p class="labnote">Der Topf hält das Ende des Griffs auf 100 °C. Wähle das Griffmaterial und lass die Zeit laufen. Das Diagramm zeigt die Temperatur an deiner Hand für alle Stoffe.</p>'+
+  '<div class="gate"></div><div class="ctrl"><label>Griff aus <select id="g_mat" aria-label="Griffmaterial">'+mo+'</select></label><label style="flex:1 1 260px">Hand am Griff bei <output id="g_pos_o" style="min-width:20px">10</output>&nbsp;cm <input type="range" id="g_pos" min="4" max="14" step="1" value="10" aria-label="Handposition" style="flex:1"></label></div>'+CTRL.replace('×20 </option>','×20</option>').replace('value="20" selected','value="20"').replace('value="60"','value="60" selected')+
+  '<svg class="scene" viewBox="0 0 760 250" role="img" aria-label="Topf mit Griff"></svg><div class="chips" id="g_chips"></div><svg class="chart" viewBox="0 0 760 250" role="img" aria-label="Temperatur an der Hand"></svg><div class="lg" id="g_lg"></div><p class="labnote"><small>Modell: Griff 15 cm lang, 16 mm dick, ein Ende am 100 °C heißen Topf, Wärmeverlust an die Raumluft (20 °C). Holz und Kunststoff liegen im Diagramm übereinander.</small></p>';
+  TimeCtl(self,root,{tmax:600,speed:60,startLabel:'▶ Topf aufs Feuer'});
+  var svg=root.querySelector('.scene'),chart=root.querySelector('.chart'),chips=$('g_chips');
+  var P={L:0.15,N:61,Tf:100,heatLen:0,xd:0.10,d:0.016,h:10,Tm:45,tmax:600,keep:true};
+  self.sols=KEYS.map(function(k){return solve(k,P)});
+  var lgh='';KEYS.forEach(function(k,i){lgh+='<span><svg width="30" height="8"><line x1="0" x2="30" y1="4" y2="4" stroke="'+COL[i]+'" stroke-width="3"'+(DASH[i]?' stroke-dasharray="'+DASH[i]+'"':'')+'/></svg>'+MAT[k].n+'</span>'});$('g_lg').innerHTML=lgh;
+  // Szene
+  var NSG=30,segs=[];
+  mk('rect',{x:20,y:100,width:130,height:100,rx:6,fill:'#9AA6B2',stroke:'#5B6475','stroke-width':1.5},svg);
+  mk('rect',{x:26,y:110,width:118,height:84,rx:4,fill:'#7FB7D8',opacity:.8},svg);
+  var wt=mk('text',{x:85,y:158,'font-size':14,'text-anchor':'middle',fill:'#fff','font-weight':'bold'},svg);wt.textContent='100 °C';
+  var steam=mk('path',{d:'M55 92 C50 80 62 74 56 62 M85 92 C80 80 92 74 86 62 M115 92 C110 80 122 74 116 62',fill:'none',stroke:'#9AA6B2','stroke-width':2.5,'stroke-linecap':'round',opacity:0},svg);
+  mk('rect',{x:20,y:206,width:130,height:12,rx:3,fill:'#5B6475'},svg);var ht=mk('text',{x:85,y:236,'font-size':11,'text-anchor':'middle',fill:'#5B6475'},svg);ht.textContent='Herd';
+  for(var i=0;i<NSG;i++)segs.push(mk('rect',{x:PX+i*15,y:138,width:15.6,height:24,fill:'#ccc'},svg));
+  var out=mk('rect',{x:PX,y:138,width:450,height:24,rx:4,fill:'none',stroke:'#5B6475','stroke-width':1.5},svg);
+  for(var cm=0;cm<=15;cm+=2){mk('line',{x1:PX+cm*SC,x2:PX+cm*SC,y1:172,y2:178,stroke:'#9AA6B2'},svg);var tx=mk('text',{x:PX+cm*SC,y:192,'font-size':11,'text-anchor':'middle',fill:'#5B6475'},svg);tx.textContent=cm+' cm'}
+  var hand=mk('text',{x:0,y:112,'font-size':34,'text-anchor':'middle'},svg);hand.textContent='✋';
+  var hl=mk('line',{x1:0,x2:0,y1:122,y2:138,stroke:'#34374A','stroke-width':1.5},svg);
+  var rd=mk('text',{x:0,y:80,'font-size':16,'text-anchor':'middle','font-weight':'bold',fill:'#34374A'},svg);
+  var warn=mk('text',{x:PX+225,y:230,'font-size':13,'text-anchor':'middle','font-weight':'bold',fill:'#C0392B'},svg);
+  self.idx=function(){return +$('g_mat').value};
+  self.pos=function(){return +$('g_pos').value};
+  self.render=function(){
+    var q=self.idx(),sol=self.sols[q],s=Math.min(sol.steps,Math.floor(self.t/0.25)),N=sol.N,xi=Math.round(self.pos()/100/(P.L/(N-1)));
+    $('g_pos_o').textContent=self.pos();
+    steam.setAttribute('opacity',self.t>0?0.8:0);
+    for(var i=0;i<NSG;i++){var node=Math.min(N-1,Math.floor((i+0.5)*N/NSG));segs[i].setAttribute('fill',heatRGB(MAT[KEYS[q]].col,clamp((sol.frames[s*N+node]-AMB)/80,0,1)))}
+    var x=PX+self.pos()*SC,TT=sol.frames[s*N+xi];
+    hand.setAttribute('x',x);hl.setAttribute('x1',x);hl.setAttribute('x2',x);rd.setAttribute('x',x);rd.textContent=Math.round(TT)+' °C';rd.setAttribute('fill',TT>=45?'#C0392B':'#26756D');
+    warn.textContent=TT>=45?'Zu heiß! Au!':'';
+    // Chips
+    var ch='';KEYS.forEach(function(k,j){var so=self.sols[j],xx=Math.round(self.pos()/100/(P.L/(N-1)));var t45=null;for(var st=0;st<=so.steps;st++){if(so.frames[st*N+xx]>=45){t45=st*0.25;break}}
+      if(j===q)ch+='<span class="chip '+(t45==null?'never':'done')+'"><b>'+MAT[k].n+'</b>: '+(t45==null?'bleibt unter 45 °C (10 min)':'45 °C nach '+fmtS(t45))+'</span>'});
+    chips.innerHTML=ch;
+    var ser=KEYS.map(function(k,j){var so=self.sols[j],vals=new Float32Array(so.steps+1);for(var st=0;st<=so.steps;st++)vals[st]=so.frames[st*N+xi];return {name:MAT[k].n,color:COL[j],dash:DASH[j],vals:vals,w:(j===q?4:2)}});
+    chart.innerHTML=chartSVG({h:250,tmax:600,ymax:100,yticks:[0,20,40,60,80,100],ylabel:'Temperatur an der Hand in °C',series:ser,upto:s,tNow:self.t,hline:{v:45,label:'ab 45 °C zu heiß'}});
+  };
+  $('g_mat').addEventListener('change',function(){self.render()});
+  $('g_pos').addEventListener('input',function(){self.render()});
+  var ou=self.updateUI;
+  self.updateUI=function(){ou()};
+  self.updateUI();self.render();
+}
+
+/* ---------- Aufbau ---------- */
+var labA=new RodLab($('labA'),{id:'labA',title:'Wärmeleitungsgerät',note:'Vier Stäbe, eine Flamme: Stelle zuerst deine Vermutung in der Tabelle ein, dann starte.',mats:['Cu','Al','Fe','Gl'],predIds:['a_p0','a_p1','a_p2','a_p3']});
+var lupe=new Lupe($('labL'),labA);
+var labC=new RodLab($('labC'),{id:'labC',title:'Prüfstand: Eigene Stäbe',note:'Wähle vier Stoffe, stelle eine Vermutung auf und starte.',mats:['Me','St','Ke','Fe'],selectable:true});
+var fair=new FairLab($('labD'));
+var griff=new GriffLab($('labE'));
+
+var last=performance.now();
+function frame(now){
+  var dt=Math.min(0.1,(now-last)/1000);last=now;
+  LABS.forEach(function(L){if(L.tick)L.tick(dt);if(L.frameRender)L.frameRender(now);else if(L.render&&L.tick)L.render()});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__labsReset=function(){LABS.forEach(function(L){if(L.reset)L.reset()})};
+window.__labsRefresh=function(){labA.setMats();labA.updateUI();labA.render();labC.mats=[0,1,2,3].map(function(i){return $('labC_mat'+i).value});labC.setMats();labC.updateUI();labC.render();fair.compute();griff.render();labA.updateGate();labC.updateGate()};
+})();
+</script>
+<script>
+(function(){
+  var KEY = 'phys4-' + document.body.dataset.slug;
+  var fields = function(){ return Array.prototype.filter.call(document.querySelectorAll('input,textarea,select'), function(el){ return el.id && el.dataset.nosave === undefined; }); };
+  var DEF = {}; fields().forEach(function(el){ DEF[el.id] = (el.type==='checkbox'||el.type==='radio') ? el.checked : el.value; });
+  function collect(){ var d = {}; fields().forEach(function(el){ if (el.type === 'checkbox' || el.type === 'radio') d[el.id] = el.checked; else d[el.id] = el.value; }); return d; }
+  function grow(el){ if (el.tagName === 'TEXTAREA' && !el.classList.contains('lines')) { el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; } }
+  function apply(d){ fields().forEach(function(el){ if (!(el.id in d)) return;
+      if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!d[el.id]; else el.value = d[el.id]; grow(el); });
+    if (window.__labsRefresh) window.__labsRefresh(); }
+  var SAVED = document.body.hasAttribute('data-saved');
+  function store(){ if (SAVED) return; try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch(e) {} }
+  try {
+    if (SAVED) { var st = document.body.getAttribute('data-state'); if (st) apply(JSON.parse(st)); }
+    else { var s = localStorage.getItem(KEY); if (s) apply(JSON.parse(s)); }
+  } catch(e) {}
+  document.addEventListener('input', function(e){ grow(e.target); store(); });
+  document.addEventListener('change', store);
+  function bake(){ fields().forEach(function(el){
+      if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) el.setAttribute('checked',''); else el.removeAttribute('checked'); }
+      else if (el.tagName === 'TEXTAREA') el.textContent = el.value;
+      else if (el.tagName === 'SELECT') { Array.prototype.forEach.call(el.options, function(o){ if (o.value === el.value) o.setAttribute('selected',''); else o.removeAttribute('selected'); }); }
+      else el.setAttribute('value', el.value); }); }
+  window.speichern = function(){
+    bake(); document.body.setAttribute('data-saved', ''); document.body.setAttribute('data-state', JSON.stringify(collect()));
+    var name = (document.getElementById('name').value || 'Name').trim().replace(/[^\wäöüÄÖÜß-]+/g,'_');
+    var blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], {type:'text/html'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = document.body.dataset.slug + '_' + name + '.html'; document.body.appendChild(a); a.click();
+    document.body.removeAttribute('data-saved'); document.body.removeAttribute('data-state');
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+  window.drucken = function(){ window.print(); };
+  window.leeren = function(){
+    if (!confirm('Alle Eingaben auf diesem Arbeitsblatt löschen?')) return;
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    fields().forEach(function(el){ if (!(el.id in DEF)) return;
+      if (el.type === 'checkbox' || el.type === 'radio') { el.checked = DEF[el.id]; el.removeAttribute('checked'); }
+      else { el.value = DEF[el.id]; if (el.tagName === 'TEXTAREA') el.textContent = DEF[el.id]; else if (el.tagName !== 'SELECT') el.removeAttribute('value'); } grow(el); });
+    if (window.__labsRefresh) window.__labsRefresh(); if (window.__labsReset) window.__labsReset();
+  };
+  fields().forEach(grow);
+})();
+</script>
+</body>
+</html>
