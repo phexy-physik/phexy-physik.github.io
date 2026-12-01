@@ -443,3 +443,21 @@ select {
   .site-header .wrap { flex-wrap: wrap; row-gap: 0.5rem; }
   .site-nav { gap: 1rem; font-size: 0.9688rem; }
 }
+
+/* ---------- Lehrplan Oberstufe: Themenblöcke ---------- */
+
+.lp-group { margin: 2rem 0 0.75rem; font-size: 1.125rem; color: var(--ink); max-width: 40rem; }
+
+.k-body.blocks { grid-template-columns: 1fr; }
+@media (min-width: 56rem) { .k-body.blocks { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } }
+
+.lp-block h3 { color: var(--ink); font-size: 1.0625rem; margin-bottom: 0.4rem; }
+.lp-block p { margin: 0 0 0.6rem; font-size: 0.9688rem; max-width: 36rem; text-wrap: pretty; }
+.lp-block .inhalte { color: var(--muted); }
+
+.klasse.old { margin-top: 2rem; border-style: dashed; }
+
+/* Kacheln der Oberstufe: Schulform-Gruppen */
+@media (min-width: 62rem) { .tiles.two { grid-template-columns: repeat(2, 1fr); } }
+.tile h4 { margin: 0 0 0.3rem; font-size: 0.9375rem; color: var(--muted); font-weight: 700; }
+.tile .topics + h4 { margin-top: 0.25rem; }
