@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>phexy – Simulationen für den Physikunterricht</title>
+  <meta name="description" content="Interaktive Physik-Simulationen zum Ausprobieren: Regler bewegen und die Wirkung sofort sehen.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">phexy</a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="#simulationen">Simulationen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Physik zum Ausprobieren</h1>
+          <p class="lead">Interaktive Simulationen für den Unterricht. Regler bewegen, Wirkung sehen, Zusammenhänge selbst entdecken.</p>
+          <a class="btn" href="#simulationen">Simulationen ansehen</a>
+        </div>
+        <figure class="hero-figure">
+          <canvas id="hero" role="img" aria-label="Fünf Wurfparabeln mit gleicher Anfangsgeschwindigkeit und den Abwurfwinkeln 15, 30, 45, 60 und 75 Grad. Bei 45 Grad ist die Wurfweite am größten."></canvas>
+          <figcaption>Gleiche Geschwindigkeit, fünf Winkel. Welcher Wurf geht am weitesten?</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="simulationen">
+      <div class="wrap">
+        <h2>Simulationen</h2>
+        <ul class="sim-list">
+          <li>
+            <a href="wurf/">
+              <span class="name">Schiefer Wurf</span>
+              <span class="desc">Winkel, Geschwindigkeit, Höhe und Himmelskörper verändern und die Flugbahn vergleichen.</span>
+              <span class="topic">Mechanik</span>
+            </a>
+          </li>
+          <li>
+            <a href="pendel/">
+              <span class="name">Fadenpendel</span>
+              <span class="desc">Länge, Auslenkung und Schwerkraft ändern. Die Schwingungsdauer wird live gemessen.</span>
+              <span class="topic">Mechanik</span>
+            </a>
+          </li>
+        </ul>
+        <p class="note">Weitere Simulationen folgen.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Inhalte: CC BY-SA 4.0. Quellcode: MIT-Lizenz.</p>
+      <nav aria-label="Rechtliches">
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schiefer Wurf – phexy</title>
+  <meta name="description" content="Simulation zum schiefen Wurf: Abwurfwinkel, Geschwindigkeit, Höhe und Schwerkraft verändern.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">phexy</a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="../#simulationen">Simulationen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../#simulationen">Alle Simulationen</a></p>
+      <h1>Schiefer Wurf</h1>
+      <p class="lead">Stelle die Werte ein, starte den Wurf und vergleiche die Flugbahnen. Luftwiderstand wird nicht berücksichtigt.</p>
+    </div>
+
+    <div class="lab">
+      <div class="stage">
+        <canvas id="cv" class="main-canvas" role="img" aria-label="Flugbahn des geworfenen Körpers"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label for="angle">Abwurfwinkel <output id="angleOut">45°</output></label>
+          <input id="angle" type="range" min="0" max="90" step="1" value="45">
+        </div>
+        <div class="field">
+          <label for="speed">Geschwindigkeit <output id="speedOut">20 m/s</output></label>
+          <input id="speed" type="range" min="1" max="30" step="0.5" value="20">
+        </div>
+        <div class="field">
+          <label for="height">Abwurfhöhe <output id="heightOut">0 m</output></label>
+          <input id="height" type="range" min="0" max="20" step="0.5" value="0">
+        </div>
+        <div class="field">
+          <label for="planet">Ort</label>
+          <select id="planet">
+            <option value="9.81" selected>Erde (9,81 m/s²)</option>
+            <option value="1.62">Mond (1,62 m/s²)</option>
+            <option value="3.71">Mars (3,71 m/s²)</option>
+            <option value="24.79">Jupiter (24,79 m/s²)</option>
+          </select>
+        </div>
+        <label class="check"><input id="arrows" type="checkbox"> Geschwindigkeitspfeil zeigen</label>
+
+        <div class="actions">
+          <button class="btn" id="go" type="button">Wurf starten</button>
+          <button class="btn secondary" id="clear" type="button">Spuren löschen</button>
+        </div>
+
+        <dl class="readout" aria-live="polite">
+          <div><dt>Wurfweite</dt><dd id="rRange">–</dd></div>
+          <div><dt>Maximale Höhe</dt><dd id="rHeight">–</dd></div>
+          <div><dt>Flugzeit</dt><dd id="rTime">–</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="section explain">
+      <div>
+        <h2>Was passiert hier?</h2>
+        <p>Waagerecht fliegt der Körper gleichmäßig weiter. Senkrecht wirkt die Schwerkraft und bremst ihn nach oben, dann beschleunigt sie ihn nach unten. Beides zusammen ergibt eine Parabel.</p>
+        <span class="formula">x = v · cos(α) · t<br>y = h + v · sin(α) · t − ½ · g · t²</span>
+      </div>
+      <div>
+        <h2>Zum Ausprobieren</h2>
+        <ul>
+          <li>Bei welchem Winkel fliegt der Körper am weitesten, wenn die Abwurfhöhe 0 m beträgt?</li>
+          <li>Zwei Winkel, die sich zu 90° ergänzen, z. B. 30° und 60°: Was fällt bei der Wurfweite auf?</li>
+          <li>Wie ändert sich der beste Winkel, wenn du aus 10 m Höhe wirfst?</li>
+          <li>Wirf auf dem Mond und auf der Erde mit denselben Einstellungen. Wie viel weiter fliegt der Körper?</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Inhalte: CC BY-SA 4.0. Quellcode: MIT-Lizenz.</p>
+      <nav aria-label="Rechtliches">
+        <a href="../impressum.html">Impressum</a>
+        <a href="../datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="wurf.js"></script>
+</body>
+</html>

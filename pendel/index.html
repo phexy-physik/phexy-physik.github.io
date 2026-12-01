@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fadenpendel – phexy</title>
+  <meta name="description" content="Simulation zum Fadenpendel: Länge, Auslenkung und Schwerkraft verändern, Schwingungsdauer live messen.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">phexy</a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="../#simulationen">Simulationen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../#simulationen">Alle Simulationen</a></p>
+      <h1>Fadenpendel</h1>
+      <p class="lead">Ändere Länge, Auslenkung und Schwerkraft. Das Pendel schwingt ohne Reibung, die Schwingungsdauer wird live gemessen.</p>
+    </div>
+
+    <div class="lab">
+      <div class="stage">
+        <canvas id="cv" class="main-canvas" role="img" aria-label="Schwingendes Fadenpendel"></canvas>
+        <canvas id="graph" class="graph-canvas" role="img" aria-label="Auslenkung des Pendels über der Zeit"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <label for="len">Pendellänge <output id="lenOut">1,0 m</output></label>
+          <input id="len" type="range" min="0.2" max="3" step="0.1" value="1">
+        </div>
+        <div class="field">
+          <label for="amp">Auslenkung <output id="ampOut">20°</output></label>
+          <input id="amp" type="range" min="2" max="90" step="1" value="20">
+        </div>
+        <div class="field">
+          <label for="planet">Ort</label>
+          <select id="planet">
+            <option value="9.81" selected>Erde (9,81 m/s²)</option>
+            <option value="1.62">Mond (1,62 m/s²)</option>
+            <option value="3.71">Mars (3,71 m/s²)</option>
+            <option value="24.79">Jupiter (24,79 m/s²)</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="toggle" type="button">Pause</button>
+          <button class="btn secondary" id="reset" type="button">Neu starten</button>
+        </div>
+
+        <dl class="readout" aria-live="off">
+          <div><dt>Gemessene Dauer T</dt><dd id="rMeasured">–</dd></div>
+          <div><dt>T₀ für kleine Winkel</dt><dd id="rTheory">–</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="section explain">
+      <div>
+        <h2>Was passiert hier?</h2>
+        <p>Die Rückstellkraft ist ein Teil der Gewichtskraft. Für kleine Auslenkungen hängt die Schwingungsdauer nur von Länge und Schwerkraft ab, nicht von der Masse und nicht von der Auslenkung.</p>
+        <span class="formula">T₀ = 2π · √(L / g)</span>
+        <p>Bei großen Auslenkungen ist die tatsächliche Dauer T etwas länger als T₀. Die Simulation rechnet ohne die Näherung für kleine Winkel.</p>
+      </div>
+      <div>
+        <h2>Zum Ausprobieren</h2>
+        <ul>
+          <li>Verdopple die Länge. Wie ändert sich T? Und bei vierfacher Länge?</li>
+          <li>Ändere die Auslenkung von 5° auf 30°. Was passiert mit T?</li>
+          <li>Stelle 90° ein und vergleiche T mit T₀. Wie groß ist der Unterschied?</li>
+          <li>Welche Länge braucht ein Pendel auf der Erde für T = 2 s?</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Inhalte: CC BY-SA 4.0. Quellcode: MIT-Lizenz.</p>
+      <nav aria-label="Rechtliches">
+        <a href="../impressum.html">Impressum</a>
+        <a href="../datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="pendel.js"></script>
+</body>
+</html>
