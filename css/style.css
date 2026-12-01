@@ -461,3 +461,7 @@ select {
 @media (min-width: 62rem) { .tiles.two { grid-template-columns: repeat(2, 1fr); } }
 .tile h4 { margin: 0 0 0.3rem; font-size: 0.9375rem; color: var(--muted); font-weight: 700; }
 .tile .topics + h4 { margin-top: 0.25rem; }
+
+/* Infotext Startseite */
+.about-list { max-width: 40rem; margin: 0; padding-left: 1.2rem; }
+.about-list li { margin-bottom: .6rem; }
