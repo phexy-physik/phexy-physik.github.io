@@ -479,3 +479,39 @@ select {
 /* Externe Links */
 a.ext::after { content: " \2197"; font-size: 0.9em; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Blog */
+.post { max-width: 44rem; margin-inline: auto; padding-block: clamp(1rem, 3vw, 2.5rem) 3rem; }
+.post-head { margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.post-head h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.5rem; }
+.post-head .lead { margin-bottom: 0.75rem; }
+.eyebrow { margin: 0 0 0.5rem; color: var(--accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.post-meta { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.post > p, .post > ul, .post > ol { line-height: 1.7; }
+.post h2 { margin-top: 2.25rem; font-size: 1.5rem; }
+.post h3 { margin-top: 1.75rem; font-size: 1.1875rem; }
+.post ul { padding-left: 1.25rem; }
+.post li { margin-bottom: 0.5rem; }
+.cite { font-size: 0.75em; line-height: 0; }
+.cite a { text-decoration: none; padding-inline: 0.05em; }
+.formula { margin: 1.25rem 0; padding: 0.75rem 1rem; text-align: center; overflow-x: auto; font-size: 1.2rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.fig { margin: 1.75rem 0; }
+.fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.fig figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.callout { margin: 1.5rem 0; padding: 0.9rem 1.1rem; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); }
+.callout .button { display: inline-block; margin-right: 0.75rem; padding: 0.4rem 0.9rem; background: var(--accent); color: var(--accent-ink); border-radius: var(--radius); font-weight: 700; text-decoration: none; }
+.callout .button:hover { filter: brightness(1.1); }
+.table-wrap { margin: 1.5rem 0; overflow-x: auto; }
+.post table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.post caption { margin-bottom: 0.5rem; text-align: left; color: var(--muted); }
+.post th, .post td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.post thead th { border-bottom: 2px solid var(--ink); }
+.refs { margin-top: 2.5rem; font-size: 0.9375rem; color: var(--muted); }
+.refs ol { padding-left: 1.5rem; }
+.post-back { margin-top: 2rem; }
+.posts { margin: 0; padding: 0; list-style: none; max-width: 44rem; }
+.posts li { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+.posts h2 { margin: 0.25rem 0 0.5rem; font-size: 1.5rem; }
+.posts h2 a { text-decoration: none; }
+.posts h2 a:hover { text-decoration: underline; }
+.posts p { margin: 0; }
