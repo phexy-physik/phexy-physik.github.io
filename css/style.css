@@ -481,7 +481,19 @@ a.ext::after { content: " \2197"; font-size: 0.9em; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Blog */
-.post { max-width: 44rem; margin-inline: auto; padding-block: clamp(1rem, 3vw, 2.5rem) 3rem; }
+.post { max-width: 64rem; margin-inline: auto; padding-block: clamp(1rem, 3vw, 2.5rem) 3rem; display: grid; grid-template-columns: minmax(0, 44rem) 16rem; column-gap: 3rem; justify-content: center; align-items: start; }
+.post > * { grid-column: 1; }
+.post-aside { grid-column: 2; grid-row: 1 / span 60; position: sticky; top: 1.5rem; padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); font-size: 0.9375rem; }
+.post .post-aside h2 { margin: 0 0 0.6rem; font-size: 1.0625rem; }
+.post .post-aside ul { margin: 0; padding: 0; list-style: none; }
+.post-aside li { margin: 0 0 0.75rem; padding: 0; }
+.post-aside li a { display: block; font-weight: 700; }
+.post-aside li span { display: block; color: var(--muted); }
+.post-aside .aside-note { margin: 0.5rem 0 0; padding-top: 0.6rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+@media (max-width: 64rem) {
+  .post { display: block; max-width: 44rem; }
+  .post-aside { position: static; margin: 0 0 1.5rem; }
+}
 .post-head { margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
 .post-head h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 0.5rem; }
 .post-head .lead { margin-bottom: 0.75rem; }
