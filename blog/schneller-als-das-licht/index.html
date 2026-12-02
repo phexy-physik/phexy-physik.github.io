@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schneller als das Licht? – Blog – phexy</title>
+  <meta name="description" content="Relativistische Geschwindigkeitsaddition mit einer interaktiven 3D-Simulation erkunden: Hintergrund, Lernschwierigkeiten, didaktische Entscheidungen und Einsatz im Unterricht.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../">phexy</a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="../../simulationen/">Simulationen</a>
+        <a href="../../lehrplan/">Lehrplan</a>
+        <a href="../../materialien/">Materialien</a>
+        <a href="../../didaktik/">Didaktik</a>
+        <a href="../../blog/" aria-current="page">Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="post">
+      <header class="post-head">
+        <p class="eyebrow">Spezielle Relativitätstheorie · Simulation</p>
+        <h1>Schneller als das Licht?</h1>
+        <p class="lead">Relativistische Geschwindigkeitsaddition mit einer interaktiven 3D-Simulation erkunden</p>
+        <p class="post-meta">Patrick Schiefer · <time datetime="2026-12-02">2. Dezember 2026</time></p>
+      </header>
+
+      <p>Rechnet man 0,6&nbsp;c + 0,6&nbsp;c, erhält man 1,2&nbsp;c, also mehr als die Lichtgeschwindigkeit. Dieser Widerspruch ist ein guter Einstieg in die relativistische Geschwindigkeitsaddition. Der Lehrplan der AHS-Oberstufe verlangt in der 8.&nbsp;Klasse die Grundideen der speziellen Relativitätstheorie (SRT).<sup class="cite"><a href="#ref1">1</a></sup> Zum üblichen Stoff der relativistischen Kinematik gehören die Relativität der Gleichzeitigkeit, Zeitdilatation, Längenkontraktion und die Geschwindigkeitsaddition.<sup class="cite"><a href="#ref2">2</a></sup> Die Geschwindigkeitsaddition nimmt dabei eine Sonderstellung ein: Sie ist das einzige dieser Themen, bei dem eine Alltagsregel zuverlässig ein falsches Ergebnis liefert, das Lernende selbst als falsch erkennen können.</p>
+
+      <p>Ein Literaturüberblick zeigt, dass Lernende auf allen Stufen Schwierigkeiten mit Bezugssystemen, mit den Postulaten der SRT und mit relativistischen Effekten haben. Für die Sekundarstufe gibt es zudem nur wenige Studien, die Lernergebnisse empirisch prüfen.<sup class="cite"><a href="#ref2">2</a></sup> Unterrichtsansätze arbeiten entweder mit Gedankenexperimenten oder mit virtuellen Umgebungen. Die hier vorgestellte, frei verfügbare Browser-Simulation verbindet beides: Sie setzt ein Gedankenexperiment (Rakete feuert Sonde) so um, dass Lernende es selbst variieren können.</p>
+
+      <p class="callout"><a class="button" href="../../geschwindigkeitsaddition/">Simulation öffnen</a> Läuft im Browser, ohne Anmeldung und ohne Datenübertragung.</p>
+
+      <h2>Fachlicher Hintergrund</h2>
+      <p>Ein System S′ (etwa eine Rakete) bewegt sich relativ zum System S (Erde) mit der Geschwindigkeit <i>v</i> in <i>x</i>-Richtung. Ein Körper bewegt sich in S′ mit <i>u</i>′ in dieselbe Richtung. Nach Galilei gilt <i>u</i> = <i>u</i>′ + <i>v</i>. Diese Regel widerspricht Einsteins zweitem Postulat: Für Licht käme <i>u</i> = <i>c</i> + <i>v</i> heraus.<sup class="cite"><a href="#ref3">3</a></sup> Setzt man die Lorentz-Transformation in <i>u</i> = <i>x</i>/<i>t</i> ein, erhält man</p>
+
+      <div class="formula" role="math" aria-label="u gleich Klammer u Strich plus v, geteilt durch 1 plus u Strich mal v durch c Quadrat">
+        <math display="block"><mi>u</mi><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mo>′</mo></msup><mo>+</mo><mi>v</mi></mrow><mrow><mn>1</mn><mo>+</mo><mfrac><mrow><msup><mi>u</mi><mo>′</mo></msup><mi>v</mi></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac></mrow></mfrac></math>
+      </div>
+
+      <p>Drei Eigenschaften sind für den Unterricht zentral. Erstens ergibt sich für <i>u</i>′ = <i>c</i> bei jedem <i>v</i> genau <i>u</i> = <i>c</i>; die Formel enthält also das zweite Postulat. Zweitens liegt <i>u</i> für |<i>u</i>′| &lt; <i>c</i> und |<i>v</i>| &lt; <i>c</i> immer unter <i>c</i>. Drittens ist der Nenner für <i>u</i>′, <i>v</i> ≪ <i>c</i> praktisch 1: Für zwei Überschallflugzeuge mit 1000&nbsp;m/s und 500&nbsp;m/s beträgt der Korrekturterm etwa 5,6&nbsp;·&nbsp;10<sup>−12</sup>.</p>
+
+      <p>Für Lehrkräfte lohnt ein Blick auf die Rapidität <i>φ</i> = artanh(<i>u</i>/<i>c</i>).<sup class="cite"><a href="#ref4">4</a></sup> Rapiditäten addieren sich bei kollinearen Bewegungen einfach. Zündet jede Stufe einer Rakete die nächste mit <i>u</i>′ = 0,5&nbsp;<i>c</i>, wächst die Rapidität je Stufe um denselben Betrag, die Geschwindigkeit nähert sich aber nur der Grenze <i>c</i>:</p>
+
+      <div class="formula" role="math" aria-label="u n gleich c mal Tangens hyperbolicus von n mal Areatangens hyperbolicus 0,5">
+        <math display="block"><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><mi>c</mi><mo>·</mo><mi>tanh</mi><mo>(</mo><mi>n</mi><mo>·</mo><mi>artanh</mi><mspace width="0.2em"></mspace><mn>0,5</mn><mo>)</mo></math>
+      </div>
+
+      <p>Im Unterricht ist das nicht nötig: Dieselben Zahlen (0,500&nbsp;<i>c</i>; 0,800&nbsp;<i>c</i>; 0,929&nbsp;<i>c</i>; 0,976&nbsp;<i>c</i>; …) ergeben sich durch wiederholtes Anwenden der Additionsformel.</p>
+
+      <h2>Lernschwierigkeiten</h2>
+      <p>Die Galilei-Addition ist tief verankert. Schon in der klassischen Kinematik binden Lernende Bewegungen „spontan“ an ein bevorzugtes Bezugssystem und addieren Geschwindigkeiten unreflektiert;<sup class="cite"><a href="#ref5">5</a></sup> in relativistischen Kontexten treten dieselben Denkmuster wieder auf.<sup class="cite"><a href="#ref6">6</a></sup> Drei Schwierigkeiten sind hier bedeutsam:</p>
+      <ul>
+        <li><strong>Bezugssysteme als Gegenstände.</strong> Viele Lernende verstehen ein Bezugssystem als Objekt, das an einem Körper „klebt“, nicht als Beschreibung, in der jedes Ereignis Ort und Zeit hat.<sup class="cite"><a href="#ref2">2</a>,<wbr><a href="#ref6">6</a>,<wbr><a href="#ref7">7</a></sup></li>
+        <li><strong>Postulat nicht angewendet.</strong> Die Konstanz von <i>c</i> wird gelernt, aber nicht als Prüfstein für eine Rechnung benutzt.<sup class="cite"><a href="#ref2">2</a></sup></li>
+        <li><strong>Annäherungsrate und Geschwindigkeit verwechselt.</strong> Fliegen zwei Raumschiffe mit je 0,6&nbsp;<i>c</i> aufeinander zu, nimmt ihr Abstand für eine Beobachterin in der Mitte mit 1,2&nbsp;<i>c</i> ab. Das verletzt keine Regel. Ein Astronaut im einen Schiff misst für das andere aber 0,882&nbsp;<i>c</i>.</li>
+      </ul>
+      <p>Eine Simulation sollte daher den Widerspruch der Galilei-Rechnung sichtbar machen, das Bezugssystem als wählbare Beschreibung zeigen und Annäherungsrate und Geschwindigkeit unterscheidbar machen.</p>
+
+      <h2>Die Simulation</h2>
+      <p>Die Simulation ist eine einzelne HTML-Datei ohne externe Bibliotheken. Die 3D-Darstellung entsteht mit einem eigenen kleinen Renderer auf einem HTML-Canvas, sodass sie offline auf Laptop, Tablet und Smartphone läuft. Die Szene lässt sich mit Maus oder Finger drehen und zoomen. Es werden keine Daten gespeichert oder übertragen. Längen erscheinen in Lichtsekunden (Ls), Zeiten in Sekunden; damit gilt <i>c</i> = 1&nbsp;Ls/s.</p>
+
+      <figure class="fig">
+        <img src="abb1-system-s.jpg" alt="Screenshot der Simulation, Teil 1, im System S: Rakete, Sonde, Lichtblitz und roter Galilei-Geist, rechts eine Messwerttabelle" width="2000" height="1171" loading="lazy">
+        <figcaption><strong>Abb. 1.</strong> Teil 1 im System S (Erde ruht), <i>v</i> = <i>u</i>′ = 0,6&nbsp;<i>c</i>. Der Galilei-„Geist“ (rot) hat den Lichtblitz überholt, die Sonde nach Einstein (0,882&nbsp;<i>c</i>) bleibt dahinter. Rechts: Messwerttabelle mit Abweichung und Formelzeile.</figcaption>
+      </figure>
+
+      <h3>Teil 1: Rakete und Sonde</h3>
+      <p>Eine Rakete fliegt mit <i>v</i> an einer Beobachtungsstation vorbei und feuert im Moment des Vorbeiflugs eine Sonde mit <i>u</i>′ ab (Abb.&nbsp;1). <i>v</i> lässt sich zwischen 0 und 0,99&nbsp;<i>c</i> einstellen, <i>u</i>′ zwischen −0,99&nbsp;<i>c</i> und 0,99&nbsp;<i>c</i>. Gleichzeitig startet ein Lichtblitz als Vergleich. Ein halbtransparenter „Geist“ der Sonde fliegt mit der Galilei-Geschwindigkeit <i>u</i>′ + <i>v</i>; überholt er den Lichtblitz, färbt er sich rot. Die Messwerttabelle zeigt beide Ergebnisse, die relative Abweichung und die Formel mit eingesetzten Zahlen. Bei 0,6&nbsp;<i>c</i> + 0,6&nbsp;<i>c</i> weicht Galilei um 36&nbsp;% ab, bei 0,05&nbsp;<i>c</i> + 0,05&nbsp;<i>c</i> nur um 0,25&nbsp;%. So finden die Lernenden selbst heraus, ab wann man relativistisch rechnen muss.</p>
+      <p>Über einen Umschalter wechseln sie in das System S′, in dem die Rakete ruht (Abb.&nbsp;2). Die Erde zieht nun mit −<i>v</i> nach hinten, die Sonde fliegt mit <i>u</i>′, der Lichtblitz weiterhin mit <i>c</i>. Der Geist verschwindet, und ein Hinweis erklärt, warum: In S′ gibt es nichts zu addieren. Optional lässt sich die Längenkontraktion einblenden.</p>
+
+      <figure class="fig">
+        <img src="abb2-system-s-strich.jpg" alt="Screenshot der Simulation, Teil 1, im System S′: Rakete ruht, die Erde mit ihrem Lineal bewegt sich nach hinten" width="2000" height="1171" loading="lazy">
+        <figcaption><strong>Abb. 2.</strong> Dasselbe Ereignis im System S′ (Rakete ruht), Längenkontraktion eingeblendet. Das Lineal der Erde bewegt sich nach hinten.</figcaption>
+      </figure>
+
+      <h3>Teil 2: Raketenstufen</h3>
+      <p>Im zweiten Teil zünden die Lernenden Stufe für Stufe eine Mehrstufenrakete; jede Stufe schießt die nächste mit <i>u</i>′ relativ zu sich selbst ab (Abb.&nbsp;3). Mit der ersten Zündung startet ein Lichtblitz. Ein Balkendiagramm zeigt je Stufe die Geschwindigkeit nach Einstein und nach Galilei, darunter steht der Abstand zwischen Spitze und Lichtblitz.</p>
+      <p>Diese Anzeige greift die dritte Lernschwierigkeit auf: Die Abstandsänderung (1 − 0,976 = 0,024&nbsp;Ls/s) ist eine einfache Differenz, weil beide Geschwindigkeiten im selben System gemessen werden. Innerhalb eines Bezugssystems darf man Geschwindigkeiten subtrahieren; die Additionsformel braucht man erst beim Wechsel des Systems.</p>
+
+      <figure class="fig">
+        <img src="abb3-raketenstufen.jpg" alt="Screenshot der Simulation, Teil 2: Mehrstufenrakete nach vier Zündungen mit Balkendiagramm" width="2000" height="1171" loading="lazy">
+        <figcaption><strong>Abb. 3.</strong> Teil 2 nach vier Stufen mit <i>u</i>′ = 0,5&nbsp;<i>c</i>. Die Spitze fliegt mit 0,976&nbsp;<i>c</i>, der Galilei-Geist mit 2,00&nbsp;<i>c</i>. Der Abstand zum Lichtblitz wächst weiter, um 0,024&nbsp;Ls pro Sekunde.</figcaption>
+      </figure>
+
+      <figure class="fig">
+        <img src="abb4-geschwindigkeit-stufen.png" alt="Liniendiagramm: Geschwindigkeit der vordersten Stufe in Einheiten von c über der Anzahl gezündeter Stufen; Galilei steigt linear über 2,5, Einstein nähert sich c an" width="1920" height="1080" loading="lazy">
+        <figcaption><strong>Abb. 4.</strong> Geschwindigkeit der vordersten Stufe für <i>u</i>′ = 0,5&nbsp;<i>c</i> je Stufe. Galilei erreicht bei der zweiten Stufe <i>c</i>; Einstein nähert sich <i>c</i> nur an (0,992&nbsp;<i>c</i> nach fünf Stufen).</figcaption>
+      </figure>
+
+      <h2>Didaktische Entscheidungen</h2>
+      <ul>
+        <li><strong>Kontrast statt Formel.</strong> Galilei und Einstein laufen in derselben Szene; der Lichtblitz dient als Maßstab für jede Rechnung.</li>
+        <li><strong>Vorhersage vor Beobachtung.</strong> Die Simulation startet angehalten; zuerst halten die Lernenden eine Vermutung fest (Vorhersagen – Beobachten – Erklären).<sup class="cite"><a href="#ref8">8</a></sup></li>
+        <li><strong>Bezugssystem als Wahl.</strong> Der Wechsel zwischen S und S′ wirkt der Vorstellung entgegen, ein Bezugssystem sei an einen Körper gebunden.<sup class="cite"><a href="#ref6">6</a>,<wbr><a href="#ref7">7</a></sup></li>
+        <li><strong>Mehrere Darstellungen.</strong> 3D-Szene, Tabelle, Formelzeile und Balken zeigen dieselbe Information.</li>
+        <li><strong>Geringe Belastung zu Beginn.</strong> Zusatzeffekte sind anfangs aus; kurze Aufträge („Probiere aus“) sind mit dem Arbeitsblatt abgestimmt.</li>
+      </ul>
+      <p>Der Nutzen von Simulationen hängt stark von der Einbettung in den Unterricht ab.<sup class="cite"><a href="#ref9">9</a></sup> Die Simulation ist deshalb als Werkzeug innerhalb eines Arbeitsblatts gedacht, nicht als Selbstlernumgebung.</p>
+
+      <h2>Einsatz im Unterricht</h2>
+      <p>Das begleitende Arbeitsblatt umfasst elf Aufgaben für eine Doppelstunde (Tabelle&nbsp;I). Es ist dem Kompetenzbereich 8.2 zugeordnet und spricht alle drei Handlungsdimensionen an: Wissen organisieren (Aufgaben 1–8), Erkenntnisse gewinnen (Aufgabe 9) und Schlüsse ziehen (Aufgabe 10).</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption><strong>Tabelle I.</strong> Ablauf der Doppelstunde.</caption>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Arbeitsblatt</th><th scope="col">Simulation</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Einstieg</th><td>Aufg. 1: 0,6&nbsp;c + 0,6&nbsp;c, Vermutung</td><td>noch geschlossen</td></tr>
+            <tr><th scope="row">Konflikt</th><td>–</td><td>Teil 1: Geist, Sonde oder Licht zuerst?</td></tr>
+            <tr><th scope="row">Erarbeitung</th><td>Infoblock, Aufg. 2 (Herleitung)</td><td>Formelzeile als Kontrolle</td></tr>
+            <tr><th scope="row">Sicherung</th><td>Aufg. 3: Grenzfälle</td><td>Teil 1: 0,05&nbsp;c bzw. 0,99&nbsp;c</td></tr>
+            <tr><th scope="row">Übung</th><td>Aufg. 5–8</td><td>Teil 1: S′, negative <i>u</i>′</td></tr>
+            <tr><th scope="row">Bewerten</th><td>Aufg. 9 (CERN), Aufg. 10 (Sci-Fi)</td><td>Teil 2: Stufenmodell</td></tr>
+            <tr><th scope="row">Reflexion</th><td>Aufg. 11, Selbsteinschätzung</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Aufgabe 9 greift ein CERN-Experiment von 1964 auf, bei dem die Geschwindigkeit von Gammaquanten aus dem Zerfall neutraler Pionen mit 0,99975&nbsp;<i>c</i> gemessen wurde.<sup class="cite"><a href="#ref10">10</a></sup> Nach Galilei hätten die nach vorne ausgesandten Photonen fast 2&nbsp;<i>c</i> haben müssen; gemessen wurde <i>c</i>. Die Messwerte im Arbeitsblatt sind fiktiv und nur an das Experiment angelehnt, was im Unterricht offen gesagt werden sollte. In Aufgabe 10 behauptet ein Raumschiffkapitän, mit genug Stufen erreiche man <i>c</i>. Die Lernenden rechnen vier Stufen von Hand und prüfen dann mit Teil 2.</p>
+
+      <h2>Grenzen</h2>
+      <ul>
+        <li><strong>Koordinaten, nicht Anblick.</strong> Die Szene zeigt Orte in einem Bezugssystem zu einem Zeitpunkt, nicht das, was eine Kamera sähe. Mit Lichtlaufzeiten erschienen schnelle Körper verdreht statt nur verkürzt.<sup class="cite"><a href="#ref11">11</a></sup> Simulationen zum optischen Anblick bietet etwa „Tempolimit Lichtgeschwindigkeit“.<sup class="cite"><a href="#ref12">12</a></sup></li>
+        <li>Nur kollineare Bewegungen, keine schrägen Geschwindigkeiten.</li>
+        <li>Keine Uhren: Zeitdilatation und Gleichzeitigkeit werden nicht dargestellt.</li>
+        <li>Antworten werden nicht gespeichert; sie stehen auf dem Arbeitsblatt.</li>
+      </ul>
+
+      <h2>Ausblick</h2>
+      <p>Simulation und Arbeitsblatt wurden noch nicht systematisch erprobt. Von Interesse ist, ob der Wechsel zwischen S und S′ das Verständnis von Bezugssystemen fördert. Naheliegende Erweiterungen sind Uhren in beiden Systemen und ein Modus mit zwei entgegenkommenden Raumschiffen.</p>
+
+      <p class="callout"><strong>Online-Material:</strong> <a href="../../geschwindigkeitsaddition/">Simulation Geschwindigkeitsaddition</a> · Lizenz: CC BY-SA 4.0</p>
+
+      <section class="refs" aria-labelledby="refs-h">
+        <h2 id="refs-h">Literatur</h2>
+        <ol>
+          <li id="ref1">F. Berger, „Relativitätstheorie in der Schule“, Delta Phi B (2021).</li>
+          <li id="ref2">P. Alstein, K. Krijtenburg-Lewerissa und W. R. van Joolingen, „Teaching and learning special relativity theory in secondary and lower undergraduate education: A literature review“, Phys. Rev. Phys. Educ. Res. 17, 023101 (2021).</li>
+          <li id="ref3">A. Einstein, „Zur Elektrodynamik bewegter Körper“, Ann. Phys. 322, 891–921 (1905).</li>
+          <li id="ref4">E. F. Taylor und J. A. Wheeler, Spacetime Physics, 2. Aufl. (W. H. Freeman, New York, 1992).</li>
+          <li id="ref5">E. Saltiel und J. L. Malgrange, „‚Spontaneous‘ ways of reasoning in elementary kinematics“, Eur. J. Phys. 1, 73–80 (1980).</li>
+          <li id="ref6">C. de Hosson, I. Kermen und E. Parizot, „Exploring students’ understanding of reference frames and time in Galilean and special relativity“, Eur. J. Phys. 31, 1527–1538 (2010).</li>
+          <li id="ref7">R. E. Scherr, P. S. Shaffer und S. Vokos, „Student understanding of time in special relativity: Simultaneity and reference frames“, Am. J. Phys. 69, S24–S35 (2001).</li>
+          <li id="ref8">R. White und R. Gunstone, Probing Understanding (Falmer Press, London, 1992).</li>
+          <li id="ref9">N. Rutten, W. R. van Joolingen und J. T. van der Veen, „The learning effects of computer simulations in science education“, Comput. Educ. 58, 136–153 (2012).</li>
+          <li id="ref10">T. Alväger, F. J. M. Farley, J. Kjellman und I. Wallin, „Test of the second postulate of special relativity in the GeV region“, Phys. Lett. 12, 260–262 (1964).</li>
+          <li id="ref11">J. Terrell, „Invisibility of the Lorentz contraction“, Phys. Rev. 116, 1041–1045 (1959).</li>
+          <li id="ref12">U. Kraus und C. Zahn, „Tempolimit Lichtgeschwindigkeit“, <a class="ext" href="https://www.tempolimit-lichtgeschwindigkeit.de" rel="noopener noreferrer external">www.tempolimit-lichtgeschwindigkeit.de<span class="sr-only"> (externe Seite)</span></a></li>
+        </ol>
+      </section>
+
+      <p class="post-back"><a href="../">← Alle Beiträge</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Inhalte: CC BY-SA 4.0. Quellcode: MIT-Lizenz.</p>
+      <nav aria-label="Rechtliches">
+        <a href="../../impressum.html">Impressum</a>
+        <a href="../../datenschutz.html">Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

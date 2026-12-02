@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geschwindigkeitsaddition – phexy</title>
+<meta name="description" content="3D-Simulation zur relativistischen Geschwindigkeitsaddition: Rakete und Sonde, Raketenstufen.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  .back{font-size:13px;color:var(--petrol);text-decoration:none;font-weight:bold;margin-bottom:8px;align-self:flex-end}
+  .back:hover{text-decoration:underline}
+  .foot{padding:10px 16px 16px;font-size:13px;color:var(--quiet);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .foot a{color:var(--petrol)}
+  :root{
+    --text:#34374A; --quiet:#5B6475; --petrol:#2F6F8F; --coral:#E07A5F; --gold:#EFC350;
+    --blau:#E8F2FB; --blauR:#9CC3E6; --mint:#E3F5F3; --mintR:#92CFC7; --gelb:#FFF6DA; --gelbR:#F2D27A;
+    --pf:#FDEEE6; --pfR:#F0B8A0; --lav:#EEEAF7; --lavR:#BEB4DE;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#F7F9FB;font-size:15px}
+  header{padding:10px 16px 0;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px;border-bottom:2px solid var(--pfR);background:#fff}
+  h1{font-size:20px;color:var(--petrol);margin:0 0 8px}
+  .tabs{display:flex;gap:4px}
+  .tab{border:1px solid var(--blauR);border-bottom:none;background:var(--blau);color:var(--petrol);padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer;font-weight:bold;font-size:14px}
+  .tab.active{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;padding:12px;height:calc(100vh - 62px);min-height:560px}
+  #stage{position:relative;border-radius:10px;overflow:hidden;background:#101C26;min-height:340px}
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  canvas:active{cursor:grabbing}
+  .hint{position:absolute;left:10px;bottom:8px;color:#AFC2D0;font-size:12px;pointer-events:none}
+  .clock{position:absolute;right:12px;top:10px;color:#fff;font-size:15px;background:rgba(16,28,38,.7);padding:4px 10px;border-radius:6px;font-variant-numeric:tabular-nums}
+  .frameTag{position:absolute;left:12px;top:10px;color:#fff;font-size:14px;background:rgba(47,111,143,.85);padding:4px 10px;border-radius:6px}
+  aside{overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}
+  .box{border:1px solid var(--blauR);background:var(--blau);border-radius:8px;padding:10px 12px}
+  .box h3{margin:0 0 6px;font-size:14px;color:var(--petrol)}
+  .box.mint{background:var(--mint);border-color:var(--mintR)} .box.mint h3{color:#26756D}
+  .box.gelb{background:var(--gelb);border-color:var(--gelbR);border-left:5px solid #F4A259} .box.gelb h3{color:#8A6A12}
+  .box.lav{background:var(--lav);border-color:var(--lavR)} .box.lav h3{color:#4E4380}
+  label.sl{display:block;margin:6px 0 2px;font-size:13px}
+  label.sl b{font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--petrol)}
+  .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  button.btn{border:1px solid var(--petrol);background:#fff;color:var(--petrol);border-radius:6px;padding:6px 10px;font-weight:bold;cursor:pointer;font-size:13px}
+  button.btn.main{background:var(--petrol);color:#fff}
+  button.btn:disabled{opacity:.4;cursor:default}
+  .seg{display:flex;border:1px solid var(--petrol);border-radius:6px;overflow:hidden;margin-top:4px}
+  .seg button{flex:1;border:none;background:#fff;color:var(--petrol);padding:6px 4px;cursor:pointer;font-size:13px;font-weight:bold}
+  .seg button.on{background:var(--petrol);color:#fff}
+  .chk{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:4px}
+  table.val{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  table.val td{padding:3px 4px;border-bottom:1px solid #D6E4EF}
+  table.val td:last-child{text-align:right;font-weight:bold}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .formula{font-family:"Cambria Math","Times New Roman",serif;font-size:16px;text-align:center;margin:6px 0}
+  .frac{display:inline-block;vertical-align:middle;text-align:center}
+  .frac span{display:block;padding:0 4px}
+  .frac span:first-child{border-bottom:1px solid var(--text)}
+  .warn{color:#B3261E;font-weight:bold}
+  ol{margin:4px 0 0 18px;padding:0} li{margin-bottom:4px;font-size:13px}
+  .bars{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+  .bar{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px;font-size:12px}
+  .track{position:relative;height:28px;background:#fff;border:1px solid var(--lavR);border-radius:4px;overflow:hidden}
+  .track .cl{position:absolute;top:0;bottom:0;border-left:2px dashed #5B6475}
+  .track .e,.track .g{position:absolute;left:0;height:12px;border-radius:2px}
+  .track .e{top:2px;background:var(--petrol)} .track .g{top:14px;background:var(--coral);opacity:.75}
+  .track .t{position:absolute;right:4px;top:6px;font-size:11px;color:var(--text);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.8);padding:0 3px;border-radius:3px}
+  .hide{display:none!important}
+  @media (max-width:900px){ main{grid-template-columns:1fr;height:auto} #stage{height:58vh} }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../simulationen/">← Alle Simulationen</a>
+  <h1>Relativistische Geschwindigkeitsaddition – 3D</h1>
+  <div class="tabs">
+    <button class="tab active" data-tab="1">1 · Rakete &amp; Sonde</button>
+    <button class="tab" data-tab="2">2 · Raketenstufen</button>
+  </div>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div class="frameTag" id="frameTag">System S (Erde)</div>
+    <div class="clock" id="clock">t = 0,0 s</div>
+    <div class="hint">Ziehen: drehen · Mausrad / zwei Finger: zoomen · Entfernungen in Lichtsekunden (Ls)</div>
+  </div>
+
+  <!-- ============ Panel Tab 1 ============ -->
+  <aside id="panel1">
+    <div class="box">
+      <h3>Einstellungen</h3>
+      <label class="sl">Rakete relativ zur Erde: <i>v</i> = <b id="vOut">0,60 c</b></label>
+      <input type="range" id="v" min="0" max="0.99" step="0.01" value="0.6">
+      <label class="sl">Sonde relativ zur Rakete: <i>u′</i> = <b id="upOut">0,60 c</b></label>
+      <input type="range" id="up" min="-0.99" max="0.99" step="0.01" value="0.6">
+      <label class="sl">Zeitlupe / Zeitraffer: <b id="rateOut">1,0×</b></label>
+      <input type="range" id="rate" min="0.25" max="3" step="0.25" value="1">
+      <div class="row">
+        <button class="btn main" id="play">▶ Start</button>
+        <button class="btn" id="reset">↺ Neustart</button>
+      </div>
+    </div>
+    <div class="box mint">
+      <h3>Bezugssystem</h3>
+      <div class="seg" id="frameSeg">
+        <button class="on" data-f="S">S (Erde ruht)</button>
+        <button data-f="S'">S′ (Rakete ruht)</button>
+      </div>
+      <h3 style="margin-top:8px">Kamera</h3>
+      <div class="seg" id="camSeg">
+        <button class="on" data-c="all">Übersicht</button>
+        <button data-c="rocket">Rakete</button>
+        <button data-c="probe">Sonde</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="ghost" checked> Galilei-„Geist“ der Sonde zeigen</label>
+      <label class="chk"><input type="checkbox" id="light" checked> Lichtblitz mitschicken (zum Vergleich)</label>
+      <label class="chk"><input type="checkbox" id="contr"> Längenkontraktion anzeigen</label>
+    </div>
+    <div class="box gelb">
+      <h3>Messwerte</h3>
+      <table class="val" id="vals"></table>
+      <div class="formula" id="formula"></div>
+      <div id="warn1"></div>
+    </div>
+    <div class="box lav">
+      <h3>Probiere aus</h3>
+      <ol>
+        <li>Stelle <i>v</i> = 0,6 c und <i>u′</i> = 0,6 c ein. Wer kommt zuerst ans Ende der Strecke: Geist, Sonde oder Licht?</li>
+        <li>Wechsle nach S′. Welche Geschwindigkeit hat die Sonde jetzt? Warum gibt es hier keinen Geist?</li>
+        <li>Stelle <i>v</i> = 0,05 c und <i>u′</i> = 0,05 c ein. Wann ist Galilei „gut genug“?</li>
+        <li>Mach <i>u′</i> negativ (Sonde nach hinten). Wie sieht es jetzt aus?</li>
+        <li>Stelle <i>u′</i> = 0,99 c ein und verändere <i>v</i>. Was fällt dir auf?</li>
+      </ol>
+    </div>
+  </aside>
+
+  <!-- ============ Panel Tab 2 ============ -->
+  <aside id="panel2" class="hide">
+    <div class="box">
+      <h3>Raketenstufen</h3>
+      <p style="margin:0 0 4px;font-size:13px">Jede Stufe schießt die nächste mit <i>u′</i> (relativ zu sich selbst) nach vorne. Kommt man so auf Lichtgeschwindigkeit?</p>
+      <label class="sl">Abschussgeschwindigkeit je Stufe: <i>u′</i> = <b id="u2Out">0,50 c</b></label>
+      <input type="range" id="u2" min="0.1" max="0.9" step="0.05" value="0.5">
+      <label class="sl">Zeitlupe / Zeitraffer: <b id="rate2Out">1,0×</b></label>
+      <input type="range" id="rate2" min="0.25" max="3" step="0.25" value="1">
+      <div class="row">
+        <button class="btn main" id="fire">🚀 Nächste Stufe zünden</button>
+        <button class="btn" id="reset2">↺ Neustart</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="auto2"> automatisch alle 2 s zünden</label>
+      <label class="chk"><input type="checkbox" id="ghost2" checked> Galilei-„Geister“ zeigen</label>
+    </div>
+    <div class="box gelb">
+      <h3>Geschwindigkeit der vordersten Stufe (relativ zur Erde)</h3>
+      <div style="font-size:12px"><span class="dot" style="background:var(--petrol)"></span>Einstein &nbsp; <span class="dot" style="background:var(--coral)"></span>Galilei &nbsp; ┆ = c</div>
+      <div class="bars" id="bars"></div>
+      <div id="warn2" style="margin-top:6px;font-size:13px"></div>
+    </div>
+    <div class="box lav">
+      <h3>Probiere aus</h3>
+      <ol>
+        <li>Zünde mit <i>u′</i> = 0,5 c vier Stufen. Vergleiche mit deiner Rechnung aus Aufgabe 10.</li>
+        <li>Wie viel bringt jede weitere Stufe noch? Beschreibe den Trend.</li>
+        <li>Beobachte den Abstand zwischen Spitze und Lichtblitz. Wird er jemals kleiner?</li>
+        <li>Ab der wievielten Stufe wäre der Galilei-Geist schneller als Licht?</li>
+      </ol>
+    </div>
+  </aside>
+</main>
+<footer class="foot">
+  <span>Inhalte: CC BY-SA 4.0. Quellcode: MIT-Lizenz.</span>
+  <a href="../impressum.html">Impressum</a>
+  <a href="../datenschutz.html">Datenschutz</a>
+</footer>
+
+<script>
+"use strict";
+// ================= Hilfsfunktionen =================
+const fmt = (x, d = 2) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace('.', ',').replace('-', '−');
+const fmtK = (x, d = 2) => (x < -0.5 * Math.pow(10, -d) ? '(' + fmt(x, d) + ')' : fmt(x, d));
+const add = (a, b) => (a + b) / (1 + a * b);           // Einstein, Einheiten von c
+const gammaOf = v => 1 / Math.sqrt(1 - v * v);
+const V = { sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]], dot: (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross: (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]],
+  norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0]/l, a[1]/l, a[2]/l]; } };
+const hex = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const COL = { petrol: '#2F6F8F', coral: '#E07A5F', gold: '#EFC350', white: '#E9EEF2', grey: '#8C98A4', red: '#E5484D', mint: '#5FBFB3' };
+
+// ================= Meshes (Dreiecke in lokalen Koordinaten, Achse = x) =================
+function ring(x, r, seg) { const p = []; for (let i = 0; i < seg; i++) { const a = i / seg * Math.PI * 2; p.push([x, r * Math.cos(a), r * Math.sin(a)]); } return p; }
+function tube(x0, x1, r0, r1, seg, col) {
+  const A = ring(x0, r0, seg), B = ring(x1, r1, seg), t = [];
+  for (let i = 0; i < seg; i++) { const j = (i + 1) % seg;
+    if (r0 > 0.001) t.push({ v: [A[i], B[i], B[j]], col }); else t.push({ v: [[x0,0,0], B[i], B[j]], col });
+    if (r1 > 0.001) t.push({ v: [A[i], B[j], A[j]], col }); else if (r0 > 0.001) t.push({ v: [A[i], [x1,0,0], A[j]], col }); }
+  return t;
+}
+function cap(x, r, seg, col, flip) { const A = ring(x, r, seg), t = [];
+  for (let i = 0; i < seg; i++) { const j = (i + 1) % seg; t.push({ v: flip ? [[x,0,0], A[j], A[i]] : [[x,0,0], A[i], A[j]], col }); } return t; }
+function fin(pts, col) { return [{ v: pts, col, two: true }]; }
+function rocketMesh(body = COL.white, accent = COL.petrol) {
+  const s = 10; let t = [];
+  t = t.concat(cap(-1.3, 0.3, s, accent, false));
+  t = t.concat(tube(-1.3, -0.9, 0.3, 0.32, s, accent));
+  t = t.concat(tube(-0.9, 0.7, 0.32, 0.32, s, body));
+  t = t.concat(tube(0.7, 1.5, 0.32, 0.0, s, accent));
+  t = t.concat(fin([[-1.3, 0.3, 0], [-0.6, 0.3, 0], [-1.45, 0.75, 0]], accent));
+  t = t.concat(fin([[-1.3, -0.3, 0], [-0.6, -0.3, 0], [-1.45, -0.75, 0]], accent));
+  t = t.concat(fin([[-1.3, 0, 0.3], [-0.6, 0, 0.3], [-1.45, 0, 0.75]], accent));
+  t = t.concat(fin([[-1.3, 0, -0.3], [-0.6, 0, -0.3], [-1.45, 0, -0.75]], accent));
+  return t;
+}
+function probeMesh(col) { const s = 8; let t = [];
+  t = t.concat(cap(-0.35, 0.13, s, col, false)); t = t.concat(tube(-0.35, 0.15, 0.13, 0.13, s, col)); t = t.concat(tube(0.15, 0.45, 0.13, 0, s, col));
+  t = t.concat(fin([[-0.35, 0.13, 0], [-0.1, 0.13, 0], [-0.42, 0.3, 0]], col)); t = t.concat(fin([[-0.35, -0.13, 0], [-0.1, -0.13, 0], [-0.42, -0.3, 0]], col));
+  return t; }
+function boxMesh(w, h, d, col) { const x = w/2, z = d/2;
+  const P = [[-x,0,-z],[x,0,-z],[x,h,-z],[-x,h,-z],[-x,0,z],[x,0,z],[x,h,z],[-x,h,z]];
+  const F = [[0,3,2,1],[4,5,6,7],[0,4,7,3],[1,2,6,5],[3,7,6,2],[0,1,5,4]], t = [];
+  F.forEach(f => { t.push({ v: [P[f[0]], P[f[1]], P[f[2]]], col }); t.push({ v: [P[f[0]], P[f[2]], P[f[3]]], col }); });
+  return t; }
+function stationMesh() { let t = boxMesh(1.4, 0.5, 1.4, '#5C6B78'); t = t.concat(boxMesh(0.35, 2.2, 0.35, '#8C98A4'));
+  t = t.concat(boxMesh(1.0, 0.12, 0.12, COL.mint).map(o => ({ ...o, v: o.v.map(p => [p[0], p[1] + 2.2, p[2]]) }))); return t; }
+const MESH = { rocket: rocketMesh(), rocketGrey: rocketMesh('#B9C2CB', '#6E7C88'), probe: probeMesh(COL.petrol),
+  ghost: probeMesh(COL.coral), ghostRocket: rocketMesh('#F6C9BB', COL.coral), station: stationMesh() };
+
+// ================= Renderer =================
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+function resize() { const r = cv.getBoundingClientRect(); DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+window.addEventListener('resize', resize);
+
+const cam = { yaw: -0.22, pitch: 0.3, dist: 22, target: [10, 0.8, 0], tTarget: [10, 0.8, 0], tDist: 22 };
+let camPos, R, U, F, focal;
+function setupCam() {
+  const cp = Math.cos(cam.pitch);
+  camPos = [cam.target[0] + cam.dist * cp * Math.sin(cam.yaw), cam.target[1] + cam.dist * Math.sin(cam.pitch), cam.target[2] + cam.dist * cp * Math.cos(cam.yaw)];
+  F = V.norm(V.sub(cam.target, camPos)); R = V.norm(V.cross(F, [0, 1, 0])); U = V.cross(R, F);
+  focal = Math.min(W, H) * 1.1;
+}
+function proj(p) { const d = V.sub(p, camPos); const z = V.dot(d, F); if (z < 0.2) return null;
+  return [W / 2 + V.dot(d, R) / z * focal, H / 2 - V.dot(d, U) / z * focal, z]; }
+const LIGHT = V.norm([0.35, 0.85, 0.55]);
+
+let items = [], labels = [];
+function addMesh(mesh, pos, opts = {}) {
+  const sx = opts.sx || 1, sc = opts.scale || 1, alpha = opts.alpha == null ? 1 : opts.alpha, dir = opts.dir || 1;
+  for (const tri of mesh) {
+    const w = tri.v.map(p => [pos[0] + p[0] * sx * sc * dir, pos[1] + p[1] * sc, pos[2] + p[2] * sc * dir]);
+    let n = V.norm(V.cross(V.sub(w[1], w[0]), V.sub(w[2], w[0])));
+    const toCam = V.sub(camPos, w[0]);
+    if (V.dot(n, toCam) < 0) { if (!tri.two) continue; n = [-n[0], -n[1], -n[2]]; }
+    const P = w.map(proj); if (P.some(q => !q)) continue;
+    const sh = 0.38 + 0.62 * Math.max(0, V.dot(n, LIGHT));
+    const c = hex(opts.color || tri.col);
+    items.push({ z: (P[0][2] + P[1][2] + P[2][2]) / 3, draw: () => {
+      ctx.globalAlpha = alpha; ctx.fillStyle = `rgb(${c[0]*sh|0},${c[1]*sh|0},${c[2]*sh|0})`;
+      ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]); ctx.lineTo(P[1][0], P[1][1]); ctx.lineTo(P[2][0], P[2][1]); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 0.6; ctx.stroke(); ctx.globalAlpha = 1; } });
+  }
+}
+function addGlow(pos, r, col, alpha = 1) {
+  const p = proj(pos); if (!p) return; const rr = r / p[2] * focal;
+  items.push({ z: p[2], draw: () => { const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], rr * 2.6);
+    g.addColorStop(0, `rgba(255,255,240,${alpha})`); g.addColorStop(0.25, col); g.addColorStop(1, 'rgba(239,195,80,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], rr * 2.6, 0, Math.PI * 2); ctx.fill(); } });
+}
+function addLabel(pos, text, col, dy = -18) { const p = proj(pos); if (p) labels.push({ x: p[0], y: p[1] + dy, text, col }); }
+function line3(a, b, col, w = 1) { const p = proj(a), q = proj(b); if (!p || !q) return;
+  ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+
+const STARS = Array.from({ length: 260 }, () => { const a = Math.random() * Math.PI * 2, b = (Math.random() - 0.3) * 1.3, r = 160;
+  return [r * Math.cos(b) * Math.sin(a), r * Math.sin(b), r * Math.cos(b) * Math.cos(a), Math.random()]; });
+function drawBackground() {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0C1620'); g.addColorStop(1, '#1A2C3A');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (const s of STARS) { const p = proj([cam.target[0] + s[0], s[1], s[2]]); if (!p) continue;
+    ctx.fillStyle = `rgba(255,255,255,${0.35 + 0.5 * s[3]})`; ctx.fillRect(p[0], p[1], 1.5, 1.5); }
+}
+// Lineal der Erde: Markierungen bei x (Ls); offset/scale für Darstellung in S'
+function drawRuler(from, to, mapX, labelEvery = 5) {
+  const xa = mapX(from), xb = mapX(to);
+  line3([xa, 0, 0], [xb, 0, 0], 'rgba(156,195,230,.8)', 2);
+  line3([xa, 0, -2], [xb, 0, -2], 'rgba(156,195,230,.25)', 1); line3([xa, 0, 2], [xb, 0, 2], 'rgba(156,195,230,.25)', 1);
+  for (let x = Math.ceil(from); x <= to; x++) { const X = mapX(x), big = x % labelEvery === 0;
+    line3([X, 0, -2], [X, 0, 2], big ? 'rgba(156,195,230,.55)' : 'rgba(156,195,230,.18)', big ? 1.4 : 1);
+    if (big) { const p = proj([X, 0, 2.4]); if (p) { ctx.fillStyle = 'rgba(200,220,235,.85)'; ctx.font = '12px Arial'; ctx.textAlign = 'center'; ctx.fillText(x + ' Ls', p[0], p[1] + 12); } } }
+}
+function flush() {
+  items.sort((a, b) => b.z - a.z); for (const it of items) it.draw();
+  ctx.font = 'bold 13px Arial'; ctx.textAlign = 'center';
+  const placed = [];
+  labels.sort((a, b) => b.y - a.y);
+  for (const l of labels) { const w = ctx.measureText(l.text).width + 10;
+    for (let k = 0; k < 12; k++) { const hit = placed.some(q => Math.abs(q.x - l.x) < (q.w + w) / 2 && Math.abs(q.y - l.y) < 20); if (!hit) break; l.y -= 21; }
+    placed.push({ x: l.x, y: l.y, w });
+    ctx.fillStyle = 'rgba(16,28,38,.75)'; ctx.fillRect(l.x - w / 2, l.y - 14, w, 19);
+    ctx.fillStyle = l.col; ctx.fillText(l.text, l.x, l.y); }
+  items = []; labels = [];
+}
+
+// ================= Kamera-Steuerung =================
+let drag = null; const ptrs = new Map(); let pinch0 = null;
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY }; });
+cv.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch0) { cam.tDist = Math.min(60, Math.max(4, cam.tDist * pinch0 / d)); } pinch0 = d; return; }
+  if (!drag) return; cam.yaw -= (e.clientX - drag.x) * 0.006; cam.pitch = Math.min(1.35, Math.max(-0.15, cam.pitch + (e.clientY - drag.y) * 0.005));
+  drag = { x: e.clientX, y: e.clientY }; });
+const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; if (ptrs.size === 0) drag = null; };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); cam.tDist = Math.min(60, Math.max(4, cam.tDist * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+
+// ================= TAB 1: Rakete & Sonde =================
+const L1 = 24, T0 = -4;            // Streckenlänge (Ls), Startzeit (s)
+const s1 = { t: T0, running: false, frame: 'S', camMode: 'all' };
+const $ = id => document.getElementById(id);
+function p1() { return { v: +$('v').value, up: +$('up').value, rate: +$('rate').value, ghost: $('ghost').checked, light: $('light').checked, contr: $('contr').checked }; }
+function reset1() { s1.t = T0; s1.running = false; $('play').textContent = '▶ Start'; }
+['v', 'up'].forEach(id => $(id).addEventListener('input', () => { reset1(); updatePanel1(); }));
+$('rate').addEventListener('input', () => $('rateOut').textContent = fmt(+$('rate').value, 1) + '×');
+$('play').onclick = () => { if (s1.t >= endTime1()) s1.t = T0; s1.running = !s1.running; $('play').textContent = s1.running ? '❚❚ Pause' : '▶ Weiter'; };
+$('reset').onclick = () => { reset1(); updatePanel1(); };
+document.querySelectorAll('#frameSeg button').forEach(b => b.onclick = () => { document.querySelectorAll('#frameSeg button').forEach(x => x.classList.toggle('on', x === b)); s1.frame = b.dataset.f; reset1(); updatePanel1(); });
+document.querySelectorAll('#camSeg button').forEach(b => b.onclick = () => { document.querySelectorAll('#camSeg button').forEach(x => x.classList.toggle('on', x === b)); s1.camMode = b.dataset.c; });
+['ghost', 'light', 'contr'].forEach(id => $(id).addEventListener('change', updatePanel1));
+function endTime1() { const { v, up } = p1(); const fastest = s1.frame === 'S' ? Math.max(1, Math.abs(up + v)) : 1; return Math.max(L1 / fastest, 8) ; }
+
+function updatePanel1() {
+  const { v, up, ghost, light } = p1(); const u = add(up, v), g = up + v;
+  $('vOut').textContent = fmt(v) + ' c'; $('upOut').textContent = fmt(up) + ' c';
+  let rows;
+  if (s1.frame === 'S') rows = [
+    ['#E9EEF2', 'Rakete (gegenüber Erde)', fmt(v, 3) + ' c'],
+    [COL.petrol, 'Sonde nach Einstein: u', fmt(u, 3) + ' c'],
+    ghost ? [COL.coral, 'Sonde nach Galilei: u′ + v', fmt(g, 3) + ' c'] : null,
+    light ? [COL.gold, 'Lichtblitz', '1,000 c'] : null,
+    ['#8C98A4', 'Abweichung Galilei', Math.abs(u) < 1e-9 ? '–' : fmt((g - u) / Math.abs(u) * 100, 1) + ' %']];
+  else rows = [
+    ['#E9EEF2', 'Rakete', '0,000 c (ruht)'],
+    [COL.petrol, 'Sonde: u′', fmt(up, 3) + ' c'],
+    ['#8C98A4', 'Erde (Beobachter)', fmt(-v, 3) + ' c'],
+    light ? [COL.gold, 'Lichtblitz', '1,000 c'] : null];
+  $('vals').innerHTML = rows.filter(Boolean).map(r => `<tr><td><span class="dot" style="background:${r[0]}"></span>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  $('formula').innerHTML = (s1.frame === "S'" ? '<div style="font-size:12.5px;opacity:.85;margin-bottom:4px">Umrechnung nach S (zum Vergleich):</div>' : '') + `u = <span class="frac"><span>${fmt(up)} c + ${fmtK(v)} c</span><span>1 + ${fmtK(up)} · ${fmtK(v)}</span></span> = <b>${fmt(u, 3)} c</b>` + '<div style="font-size:12px;opacity:.75;margin-top:4px">u′ und v im Nenner in Einheiten von c (als Vielfache der Lichtgeschwindigkeit)</div>';
+  $('warn1').innerHTML = (s1.frame === 'S' && ghost && g > 1) ? `<span class="warn">Galilei liefert ${fmt(g)} c – schneller als Licht! Einstein bleibt unter c.</span>`
+    : (s1.frame === "S'" ? '<span style="font-size:13px">In S′ ruht die Rakete. Die Sonde hat hier einfach <i>u′</i> – in S′ gibt es nichts zu addieren, darum auch keinen Geist. Die Formel oben rechnet nur zum Vergleich nach S um.</span>' : '');
+  $('frameTag').textContent = s1.frame === 'S' ? 'System S (Erde ruht)' : 'System S′ (Rakete ruht)';
+}
+
+function render1(dt) {
+  const P = p1();
+  if (s1.running) { s1.t += dt * P.rate * 1.6; if (s1.t >= endTime1()) { s1.t = endTime1(); s1.running = false; $('play').textContent = '▶ Nochmal'; } }
+  const t = s1.t, v = P.v, up = P.up, u = add(up, v), g = up + v;
+  // Positionen im gewählten System (Einheiten: Ls, s; c = 1)
+  let xRocket, xProbe, xGhost, xLight, xStation, rulerMap, rocketSx = 1, rulerFrom = -6, rulerTo = L1 + 6;
+  if (s1.frame === 'S') {
+    xRocket = v * t; xProbe = u * t; xGhost = g * t; xLight = t; xStation = 0; rulerMap = x => x;
+    if (P.contr) rocketSx = 1 / gammaOf(v);
+  } else {
+    const gm = gammaOf(v);
+    xRocket = 0; xProbe = up * t; xLight = t; xStation = -v * t;
+    rulerMap = x => (P.contr ? x / gm : x) - v * t;          // Lineal der Erde bewegt sich (und ist ggf. verkürzt)
+    rulerFrom = -6 - L1; rulerTo = L1 + 6 + v * t * 1.2;
+  }
+  // Kamera
+  const follow = s1.camMode === 'rocket' ? xRocket : s1.camMode === 'probe' && t > 0 ? xProbe : null;
+  if (follow == null) { cam.tTarget = [s1.frame === 'S' ? L1 / 2 : L1 / 4, 0.8, 0]; }
+  else { cam.tTarget = [follow, 0.9, 0]; }
+  for (let i = 0; i < 3; i++) cam.target[i] += (cam.tTarget[i] - cam.target[i]) * Math.min(1, dt * 4);
+  if (follow == null && cam.tDist < 14) cam.tDist += (22 - cam.tDist) * dt;
+  cam.dist += (cam.tDist - cam.dist) * Math.min(1, dt * 5);
+  setupCam(); drawBackground(); drawRuler(s1.frame === 'S' ? -6 : rulerFrom, s1.frame === 'S' ? L1 + 6 : rulerTo, rulerMap);
+  // Startlinie / Zielmarke
+  if (s1.frame === 'S') { line3([L1, 0, -2], [L1, 3, -2], 'rgba(239,195,80,.5)', 1.5); }
+  // Station
+  addMesh(MESH.station, [xStation, 0, -3]); addLabel([xStation, 2.6, -3], 'Beobachter (Erde)', '#CFE3F0');
+  // Rakete
+  addMesh(MESH.rocket, [xRocket, 1, 0], { sx: rocketSx }); addLabel([xRocket, 1.6, 0], 'Rakete', '#FFFFFF', -22);
+  if (t >= 0) {
+    addMesh(MESH.probe, [xProbe, 1, 1.4], { scale: 1.3, dir: up < 0 ? -1 : 1 }); addLabel([xProbe, 1.4, 1.4], 'Sonde (Einstein)', '#9CD3F0');
+    if (s1.frame === 'S' && P.ghost) { const faster = g > 1 && xGhost > xLight;
+      addMesh(MESH.ghost, [xGhost, 1, -1.4], { scale: 1.3, alpha: 0.5, dir: g < 0 ? -1 : 1, color: faster ? COL.red : undefined });
+      addLabel([xGhost, 1.4, -1.4], faster ? 'Galilei: schneller als Licht?!' : 'Geist (Galilei)', faster ? '#FF8A8A' : '#F6B39F'); }
+    if (P.light) { addGlow([xLight, 1, 0], 0.18, 'rgba(239,195,80,.9)'); addLabel([xLight, 1.5, 0], 'Licht', '#F7D774', -20);
+      line3([Math.max(0, s1.frame === 'S' ? 0 : 0), 1, 0], [xLight, 1, 0], 'rgba(239,195,80,.25)', 2); }
+  }
+  // Abschussblitz
+  if (t >= 0 && t < 0.6) addGlow([s1.frame === 'S' ? 0 : 0, 1, 0], 0.35 * (1 - t / 0.6) + 0.05, 'rgba(255,255,255,.6)', 1 - t / 0.6);
+  flush();
+  $('clock').textContent = (s1.frame === 'S' ? 't' : 't′') + ' = ' + fmt(t, 1) + ' s';
+}
+
+// ================= TAB 2: Raketenstufen =================
+const s2 = { t: 0, stages: [], ghosts: [], light: null, autoT: 0 };
+function reset2() { s2.t = 0; s2.stages = [{ x0: 0, t0: 0, w: 0 }]; s2.ghosts = [{ x0: 0, t0: 0, w: 0 }]; s2.light = null; s2.autoT = 0; updatePanel2(); }
+const pos2 = (o, t) => o.x0 + o.w * (t - o.t0);
+function fire() {
+  if (s2.stages.length > 8) return; const up = +$('u2').value, t = s2.t;
+  const f = s2.stages[s2.stages.length - 1], gF = s2.ghosts[s2.ghosts.length - 1];
+  s2.stages.push({ x0: pos2(f, t), t0: t, w: add(f.w, up) });
+  s2.ghosts.push({ x0: pos2(gF, t), t0: t, w: gF.w + up });
+  if (!s2.light) s2.light = { x0: pos2(f, t), t0: t, w: 1 };
+  updatePanel2();
+}
+$('fire').onclick = fire; $('reset2').onclick = reset2;
+$('u2').addEventListener('input', () => { $('u2Out').textContent = fmt(+$('u2').value) + ' c'; reset2(); });
+$('rate2').addEventListener('input', () => $('rate2Out').textContent = fmt(+$('rate2').value, 1) + '×');
+$('ghost2').addEventListener('change', updatePanel2);
+function updatePanel2() {
+  const n = s2.stages.length - 1, show = $('ghost2').checked;
+  const scaleMax = Math.max(2, n * +$('u2').value + 0.2);
+  let html = '';
+  for (let k = 1; k <= Math.max(n, 1); k++) {
+    const e = k <= n ? s2.stages[k].w : null, g = k <= n ? s2.ghosts[k].w : null;
+    html += `<div class="bar"><div>Stufe ${k}</div><div class="track"><div class="cl" style="left:${100 / scaleMax}%"></div>` +
+      (e != null ? `<div class="e" style="width:${e / scaleMax * 100}%"></div>` : '') +
+      (e != null && show ? `<div class="g" style="width:${g / scaleMax * 100}%"></div>` : '') +
+      `<div class="t">${e != null ? fmt(e, 3) + ' c' + (show ? ' | ' + fmt(g, 2) + ' c' : '') : 'noch nicht gezündet'}</div></div></div>`;
+  }
+  $('bars').innerHTML = html;
+  $('fire').disabled = n >= 8; $('fire').textContent = n >= 8 ? 'Maximum erreicht' : `🚀 Stufe ${n + 1} zünden`;
+}
+function render2(dt) {
+  const rate = +$('rate2').value; s2.t += dt * rate * 1.6;
+  if ($('auto2').checked && s2.stages.length <= 8) { s2.autoT += dt; if (s2.autoT > 2) { s2.autoT = 0; fire(); } }
+  const t = s2.t, n = s2.stages.length - 1, front = s2.stages[n], xF = pos2(front, t);
+  cam.tTarget = [xF + 3, 0.9, 0];
+  for (let i = 0; i < 3; i++) cam.target[i] += (cam.tTarget[i] - cam.target[i]) * Math.min(1, dt * 3);
+  cam.dist += (cam.tDist - cam.dist) * Math.min(1, dt * 5);
+  setupCam(); drawBackground(); drawRuler(Math.floor(cam.target[0] - 45), Math.ceil(cam.target[0] + 45), x => x, 10);
+  addMesh(MESH.station, [0, 0, -3]); addLabel([0, 2.6, -3], 'Erde', '#CFE3F0');
+  s2.stages.forEach((s, k) => { if (k === 0 && n > 0) return; const x = pos2(s, t);
+    if (Math.abs(x - cam.target[0]) > 70) return;
+    addMesh(k === n ? MESH.rocket : MESH.rocketGrey, [x, 1, 0], { scale: k === n ? 0.9 : 0.7 });
+    if (k > 0 && k === n) addLabel([x, 1.6, 0], `Stufe ${k}: ${fmt(s.w, 3)} c`, '#FFFFFF', -18); });
+  let ghostAhead = false;
+  if ($('ghost2').checked && n > 0) { const g = s2.ghosts[n], xg = pos2(g, t), faster = g.w > 1;
+    if (s2.light && xg > pos2(s2.light, t)) ghostAhead = true;
+    addMesh(MESH.ghostRocket, [xg, 1, -1.6], { scale: 0.9, alpha: 0.45, color: faster ? COL.red : undefined });
+    addLabel([xg, 1.6, -1.6], `Galilei: ${fmt(g.w, 2)} c`, faster ? '#FF8A8A' : '#F6B39F', -18); }
+  if (s2.light) { const xl = pos2(s2.light, t); addGlow([xl, 1, 0], 0.2, 'rgba(239,195,80,.9)'); addLabel([xl, 1.5, 0], 'Licht', '#F7D774', -20);
+    line3([s2.light.x0, 1, 0], [xl, 1, 0], 'rgba(239,195,80,.25)', 2);
+    $('warn2').innerHTML = `Abstand Spitze ↔ Lichtblitz: <b>${fmt(xl - xF, 1)} Ls</b> (nimmt pro Sekunde um ${fmt(1 - front.w, 3)} Ls zu)` +
+      (ghostAhead ? '<br><span class="warn">Der Galilei-Geist hat das Licht überholt – das ist physikalisch unmöglich.</span>' : '');
+  } else $('warn2').innerHTML = 'Zünde die erste Stufe – gleichzeitig startet ein Lichtblitz zum Vergleich.';
+  flush();
+  $('clock').textContent = 't = ' + fmt(t, 1) + ' s';
+}
+
+// ================= Tabs & Schleife =================
+let tab = 1;
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === b)); tab = +b.dataset.tab;
+  $('panel1').classList.toggle('hide', tab !== 1); $('panel2').classList.toggle('hide', tab !== 2);
+  $('frameTag').textContent = tab === 1 ? (s1.frame === 'S' ? 'System S (Erde ruht)' : 'System S′ (Rakete ruht)') : 'System S (Erde ruht) · Kamera folgt der Spitze';
+  if (tab === 2) { cam.tDist = 16; cam.yaw = -0.7; cam.pitch = 0.3; } else { cam.tDist = 22; cam.yaw = -0.22; cam.pitch = 0.3; }
+  resize();
+});
+let last = performance.now();
+function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (W === 0) resize(); if (tab === 1) render1(dt); else render2(dt); requestAnimationFrame(loop); }
+resize(); reset1(); updatePanel1(); reset2(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
