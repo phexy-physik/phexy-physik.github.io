@@ -441,7 +441,7 @@ select {
 
 @media (max-width: 34rem) {
   .site-header .wrap { flex-wrap: wrap; row-gap: 0.5rem; }
-  .site-nav { gap: 1rem; font-size: 0.9688rem; }
+  .site-nav { gap: 0.25rem 1rem; flex-wrap: wrap; font-size: 0.9688rem; }
 }
 
 /* ---------- Lehrplan Oberstufe: Themenblöcke ---------- */
