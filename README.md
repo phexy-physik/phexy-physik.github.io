@@ -14,6 +14,7 @@ Website: https://phexy-physik.github.io
 - `index.html`: Startseite
 - `wurf/`: Simulation Schiefer Wurf
 - `pendel/`: Simulation Fadenpendel
+- `paradigma/`: Kartenspiel Paradigma (eigenständige HTML-Datei)
 - `css/`, `js/`: gemeinsame Dateien
 - `impressum.html`, `datenschutz.html`: rechtliche Seiten (Platzhalter ausfüllen)
 
